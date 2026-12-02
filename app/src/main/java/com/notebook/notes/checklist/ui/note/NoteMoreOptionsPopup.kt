@@ -23,6 +23,7 @@ data class NoteMoreOptionsListener(
     val onExport: (() -> Unit)? = null,
     val onNoteDetails: (() -> Unit)? = null,
     val onPin: (() -> Unit)? = null,
+    val onAddToHome: (() -> Unit)? = null,
     val onShare: (() -> Unit)? = null,
     val onDelete: (() -> Unit)? = null
 )
@@ -131,6 +132,13 @@ object NoteMoreOptionsPopup {
             iconRes = if (config.isPinned) R.drawable.ic_unpin else R.drawable.ic_op_pin,
             labelRes = if (config.isPinned) R.string.unpin_note else R.string.pin_note,
             onClick = listener.onPin,
+            popup = popup
+        )
+        bindOption(
+            root = binding.optionAddToHome.root,
+            iconRes = R.drawable.ic_add_to_home,
+            labelRes = R.string.add_to_home,
+            onClick = listener.onAddToHome,
             popup = popup
         )
         bindOption(

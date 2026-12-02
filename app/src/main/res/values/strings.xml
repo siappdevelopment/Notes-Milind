@@ -649,4 +649,12 @@
     <string name="press_back_again_to_exit">Press back again to exit</string>
     <string name="overlay_guide_instruction">Find this app and turn on Allow display over other apps</string>
     <string name="overlay_guide_tap_hand">👆</string>
+    <string name="add_to_home">Add to Home</string>
+    <string name="widget_not_supported">Your launcher does not support adding widgets</string>
+    <string name="widget_note_not_found">Note not found</string>
+    <string name="widget_locked_note">Locked note</string>
+    <string name="widget_note_description">Shows one of your notes on the home screen</string>
+    <string name="shortcut_new_note">New Notes</string>
+    <string name="shortcut_recent_note">Recent Notes</string>
+    <string name="shortcut_checklist">Check List</string>
 </resources>

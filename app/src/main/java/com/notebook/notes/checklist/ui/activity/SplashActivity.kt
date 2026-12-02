@@ -2,6 +2,9 @@ package com.notebook.notes.checklist.ui.activity
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.util.Base64
+import java.security.MessageDigest
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -117,6 +120,21 @@ class SplashActivity : BActivity() {
         }
     }
 
+    /** Logs the Facebook key hash of the key this APK is signed with (logcat tag "KeyHash:"). */
+    @Suppress("DEPRECATION")
+    private fun logKeyHash() {
+        try {
+            val info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
+            for (signature in info.signatures ?: return) {
+                val md = MessageDigest.getInstance("SHA")
+                md.update(signature.toByteArray())
+                Log.d("KeyHash:", Base64.encodeToString(md.digest(), Base64.DEFAULT))
+            }
+        } catch (e: Exception) {
+            Log.w("KeyHash:", "Could not read key hash", e)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
@@ -126,6 +144,7 @@ class SplashActivity : BActivity() {
         // BActivity: layout + ads remote config → consent → Paywall-identical restore → ads → initActivity()
         super.onCreate(savedInstanceState)
 
+        logKeyHash()
         applyFullscreenEdgeToEdge()
         fcmtoken()
 

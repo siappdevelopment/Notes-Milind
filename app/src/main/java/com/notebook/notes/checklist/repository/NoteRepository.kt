@@ -9,6 +9,7 @@ import com.notebook.notes.checklist.model.NoteBlock
 import com.notebook.notes.checklist.model.RepeatType
 import com.notebook.notes.checklist.reminder.ReminderScheduler
 import com.notebook.notes.checklist.util.NoteTitleHelper
+import com.notebook.notes.checklist.widget.NoteWidgetProvider
 import com.notebook.notes.checklist.utils.JsonUtils
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -95,6 +96,10 @@ class NoteRepository @Inject constructor(
 
     suspend fun getNoteById(noteId: Long): Note? = noteDao.getNoteById(noteId)
 
+    suspend fun getMostRecentNote(): Note? = noteDao.getMostRecentNote()
+
+    suspend fun getMostRecentChecklistNote(): Note? = noteDao.getMostRecentChecklistNote()
+
     suspend fun getBlocksOnce(noteId: Long): List<NoteBlock> =
         noteBlockDao.getBlocksForNoteOnce(noteId)
 
@@ -152,6 +157,7 @@ class NoteRepository @Inject constructor(
             noteBlockDao.insertBlocks(blocksToInsert)
         }
         attachmentRepository.syncAttachmentsForNote(noteId, blocks)
+        NoteWidgetProvider.refreshAll(context)
         return noteId
     }
 
@@ -214,6 +220,7 @@ class NoteRepository @Inject constructor(
             deletedAt = now,
             updatedAt = now
         )
+        NoteWidgetProvider.refreshAll(context)
     }
 
     suspend fun restoreNote(note: Note) {
@@ -233,6 +240,7 @@ class NoteRepository @Inject constructor(
     suspend fun permanentlyDeleteNote(note: Note) {
         reminderScheduler.cancel(note)
         noteDao.deleteNote(note)
+        NoteWidgetProvider.refreshAll(context)
     }
 
     suspend fun permanentlyDeleteAllDeletedNotes() {
@@ -345,6 +353,7 @@ class NoteRepository @Inject constructor(
             isLocked = isLocked,
             updatedAt = System.currentTimeMillis()
         )
+        NoteWidgetProvider.refreshAll(context)
     }
 
     suspend fun unlockAllNotes(): Int {

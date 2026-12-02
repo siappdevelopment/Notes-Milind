@@ -43,14 +43,16 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
-            android:id="@+id/ivOnboardingImage"
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieOnboarding"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:adjustViewBounds="true"
             android:contentDescription="@string/onboarding_image_desc"
             android:scaleType="centerCrop"
-            android:src="@drawable/onboarding_2"
+            app:lottie_autoPlay="true"
+            app:lottie_fallbackRes="@drawable/onboarding_2"
+            app:lottie_loop="true"
+            app:lottie_rawRes="@raw/onboarding_anim_2"
             app:layout_constraintBottom_toBottomOf="@id/guidelineContent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

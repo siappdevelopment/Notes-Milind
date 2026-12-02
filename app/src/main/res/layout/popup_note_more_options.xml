@@ -57,6 +57,10 @@
             layout="@layout/item_note_more_option" />
 
         <include
+            android:id="@+id/optionAddToHome"
+            layout="@layout/item_note_more_option" />
+
+        <include
             android:id="@+id/optionShare"
             layout="@layout/item_note_more_option" />
 

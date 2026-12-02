@@ -55,6 +55,9 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <activity
@@ -135,6 +138,22 @@
         <receiver
             android:name=".reminder.ReminderAlarmReceiver"
             android:exported="false" />
+        <activity
+            android:name=".ui.activity.ShortcutRouterActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver
+            android:name=".widget.NoteWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/note_widget_info" />
+        </receiver>
         <receiver
             android:name=".reminder.BootCompletedReceiver"
             android:exported="true">
@@ -226,7 +245,7 @@
             android:value="ca-app-pub-2372051313566778~8297356980" />
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
-            android:value="129383253777802" />
+            android:value="1175873288226328" />
 
             <meta-data
                 android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"

@@ -97,6 +97,7 @@ import com.notebook.notes.checklist.ui.richtext.RichTextToolbarBinder
 import com.notebook.notes.checklist.ui.richtext.TextFormattingPanel
 import com.notebook.notes.checklist.util.CategoryIconResolver
 import com.notebook.notes.checklist.util.BottomSheetHelper
+import com.notebook.notes.checklist.widget.NoteWidgetProvider
 import com.notebook.notes.checklist.util.NoteColorUtils
 import com.notebook.notes.checklist.util.DateTimeUtils
 import com.notebook.notes.checklist.util.NoteShareTextFormatter
@@ -1186,6 +1187,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
                                 Toast.LENGTH_SHORT
                             ).show()
                         },
+                        onAddToHome = { addNoteToHome() },
                         onShare = { shareCurrentNote() },
                         onDelete = { confirmDeleteNote() }
                     )
@@ -1194,6 +1196,18 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
         }
 
         header.btnCategorySelector.setOnClickListener { showCategorySelectionDialog() }
+    }
+
+    private fun addNoteToHome() {
+        // A brand-new note has no id yet: save it first, like lockCurrentNote() does.
+        flushAllEditors()
+        lifecycleScope.launch {
+            val noteId = viewModel.uiState.value.noteId?.takeIf { it > 0 }
+                ?: viewModel.persistAndGetId().takeIf { it > 0 }
+                ?: return@launch
+            todoViewModel.linkToNote(noteId)
+            NoteWidgetProvider.requestPin(this@CreateNotesActivity, noteId)
+        }
     }
 
     private fun applyNoteListItemHeight(heightPx: Int?) {
@@ -3232,6 +3246,10 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
             JsonUtils.blockContentPlainText(state.title),
             state.blocks
         )
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_CHECKLIST, false)) {
+            intent.removeExtra(EXTRA_START_WITH_CHECKLIST)
+            binding.root.post { addTodoItem() }
+        }
     }
 
     private fun observeState() {
@@ -3595,6 +3613,8 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
     }
 
     companion object {
+        /** Set by the "Check List" launcher shortcut: a new note starts with a checklist item. */
+        const val EXTRA_START_WITH_CHECKLIST = "extra_start_with_checklist"
         private const val TITLE_MAX_LENGTH = 50
         private const val TITLE_DEFAULT_FONT_SIZE = 24
     }

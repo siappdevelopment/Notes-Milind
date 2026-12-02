@@ -16,6 +16,26 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE isArchived = 0 AND isDeleted = 0 ORDER BY isPinned DESC, position ASC")
     fun getAllNotes(): Flow<List<Note>>
 
+    @Query("SELECT * FROM notes WHERE isArchived = 0 AND isDeleted = 0 ORDER BY updatedAt DESC LIMIT 1")
+    suspend fun getMostRecentNote(): Note?
+
+    @Query(
+        """
+        SELECT * FROM notes
+        WHERE isArchived = 0 AND isDeleted = 0
+        AND (
+            id IN (SELECT noteId FROM note_blocks WHERE type = 'CHECKBOX')
+            OR id IN (
+                SELECT tl.noteId FROM todo_lists tl
+                INNER JOIN todo_items ti ON ti.listId = tl.id
+                WHERE tl.noteId IS NOT NULL
+            )
+        )
+        ORDER BY updatedAt DESC LIMIT 1
+        """
+    )
+    suspend fun getMostRecentChecklistNote(): Note?
+
     @Query("SELECT * FROM notes WHERE isArchived = 1 AND isDeleted = 0 ORDER BY isPinned DESC, position ASC")
     fun getArchivedNotes(): Flow<List<Note>>
 

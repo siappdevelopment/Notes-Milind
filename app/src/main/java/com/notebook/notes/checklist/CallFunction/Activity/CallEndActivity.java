@@ -92,6 +92,7 @@ public class CallEndActivity extends BaseActivity {
         R.drawable.icon_img_call_third_icon
     );
     private ShimmerFrameLayout linearBannerShimmer;
+    private boolean bannerLoadDeferred = false;
     private FrameLayout adContainer;
     private AdView adView;
 
@@ -499,6 +500,12 @@ public class CallEndActivity extends BaseActivity {
 
     private void loadAdmobBannerAd() {
         linearBannerShimmer.setVisibility(View.VISIBLE);
+        // Not laid out yet (called from onCreate): wait once so the adaptive size uses the real width.
+        if (adContainer.getWidth() == 0 && !bannerLoadDeferred) {
+            bannerLoadDeferred = true;
+            adContainer.post(this::loadAdmobBannerAd);
+            return;
+        }
         adView = new AdView(this);
         adView.setAdUnitId(ADSMainClass.getStringValue(ADSMainClass.CALL_END_BANNER));
         // "big_banner" / "mrec" in callend_bottom_ads_type shows the 300x250 medium rectangle;
@@ -723,12 +730,13 @@ public class CallEndActivity extends BaseActivity {
     }
 
     private AdSize getAdaptiveAdSize() {
-        Display display = getWindowManager().getDefaultDisplay();
-        DisplayMetrics outMetrics = new DisplayMetrics();
-        display.getMetrics(outMetrics);
-        float density = outMetrics.density;
-        int adWidth = (int) (outMetrics.widthPixels / density);
-        return AdSize.getCurrentOrientationInlineAdaptiveBannerAdSize(this, adWidth);
+        float density = getResources().getDisplayMetrics().density;
+        // Use the slot's real width (the banner sits inside a card); fall back to the screen width.
+        int widthPx = adContainer != null ? adContainer.getWidth() : 0;
+        if (widthPx <= 0 && linearBannerShimmer != null) widthPx = linearBannerShimmer.getWidth();
+        if (widthPx <= 0) widthPx = getResources().getDisplayMetrics().widthPixels;
+        int adWidth = (int) (widthPx / density);
+        return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth);
     }
 
     private void openMainActivity() {

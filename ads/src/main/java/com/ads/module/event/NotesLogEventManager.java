@@ -34,6 +34,7 @@ public class NotesLogEventManager {
             params.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, adUnitId != null ? adUnitId : "unknown");
             params.putDouble(FirebaseAnalytics.Param.VALUE, adValue.getValueMicros() / 1_000_000.0);
             params.putString(FirebaseAnalytics.Param.CURRENCY, adValue.getCurrencyCode());
+            Log.d(TAG, "ad_impression -> " + params);
             FirebaseAnalytics.getInstance(context).logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, params);
             Log.e("Milind", "logStandardAdImpression: "+params );
         } catch (Exception e) {

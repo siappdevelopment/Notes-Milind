@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- New Notes: Home underneath, blank note on top (Back goes to Home). No Splash. -->
+    <shortcut
+        android:shortcutId="shortcut_new_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_add_to_home"
+        android:shortcutShortLabel="@string/shortcut_new_note">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.notebook.notes.checklist.ui.activity.HomeActivity"
+            android:targetPackage="com.notebook.notes.checklist" />
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.notebook.notes.checklist.ui.activity.CreateNotesActivity"
+            android:targetPackage="com.notebook.notes.checklist" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_recent_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_add_to_home"
+        android:shortcutShortLabel="@string/shortcut_recent_note">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.notebook.notes.checklist.ui.activity.ShortcutRouterActivity"
+            android:targetPackage="com.notebook.notes.checklist">
+            <extra
+                android:name="from_shortcut"
+                android:value="ACTION_RECENT_NOTE" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_checklist"
+        android:enabled="true"
+        android:icon="@drawable/ic_add_to_home"
+        android:shortcutShortLabel="@string/shortcut_checklist">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.notebook.notes.checklist.ui.activity.ShortcutRouterActivity"
+            android:targetPackage="com.notebook.notes.checklist">
+            <extra
+                android:name="from_shortcut"
+                android:value="ACTION_CHECKLIST" />
+        </intent>
+    </shortcut>
+</shortcuts>
