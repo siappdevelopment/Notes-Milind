@@ -348,6 +348,7 @@ class HomeActivity : BaseActivity() {
         // Back from Paywall after purchase — remove ads immediately.
         refreshAdsForPremium()
         scheduleAdReload()
+        AdsManager.openAdInspectorOnce(this)
         keepNavigationBarHidden()
     }
 

@@ -254,6 +254,51 @@ object AdsManager {
 
     // ── Dashboard / Test helpers (ignore shouldDisplay) ──
 
+    /** Debug builds: open the AdMob Ad Inspector once per process on Home. Set false to turn it off. */
+    private const val AD_INSPECTOR_ON_HOME = true
+    private var adInspectorShown = false
+
+    /**
+     * Logs (tag `MediationAdapters`) every mediation adapter compiled into the app, whatever the AdMob
+     * account setup says, then the adapters AdMob actually initialized with their state. Debug builds only.
+     */
+    fun logMediationAdapters() {
+        val known = mapOf(
+            "Meta (Facebook)" to "com.google.ads.mediation.facebook.FacebookMediationAdapter",
+            "AppLovin" to "com.google.ads.mediation.applovin.AppLovinMediationAdapter",
+            "Liftoff (Vungle)" to "com.google.ads.mediation.vungle.VungleMediationAdapter",
+            "Unity Ads" to "com.google.ads.mediation.unity.UnityMediationAdapter",
+            "AdColony" to "com.jirbo.adcolony.AdColonyAdapter",
+            "ironSource" to "com.google.ads.mediation.ironsource.IronSourceMediationAdapter",
+            "Pangle" to "com.google.ads.mediation.pangle.PangleMediationAdapter",
+            "Mintegral" to "com.google.ads.mediation.mintegral.MintegralMediationAdapter",
+            "InMobi" to "com.google.ads.mediation.inmobi.InMobiAdapter",
+            "Chartboost" to "com.google.ads.mediation.chartboost.ChartboostMediationAdapter",
+            "DT Exchange (Fyber)" to "com.google.ads.mediation.fyber.FyberMediationAdapter"
+        )
+        known.forEach { (name, cls) ->
+            val present = try { Class.forName(cls); true } catch (_: Throwable) { false }
+            Timber.tag("MediationAdapters").d("%-20s %s", name, if (present) "IN APP" else "not in app")
+        }
+        try {
+            com.google.android.gms.ads.MobileAds.getInitializationStatus()?.adapterStatusMap?.forEach { (cls, s) ->
+                Timber.tag("MediationAdapters").d("initialized: $cls state=${s.initializationState} (${s.description})")
+            }
+        } catch (e: Throwable) {
+            Timber.tag("MediationAdapters").w(e, "initialization status unavailable")
+        }
+    }
+
+    /** Opens Google's Ad Inspector (mediation adapter status, ad requests/responses). Debug builds only. */
+    fun openAdInspectorOnce(activity: Activity) {
+        if (!com.notebook.notes.checklist.BuildConfig.DEBUG || !AD_INSPECTOR_ON_HOME || adInspectorShown) return
+        adInspectorShown = true
+        logMediationAdapters()
+        com.google.android.gms.ads.MobileAds.openAdInspector(activity) { error ->
+            Timber.tag("AdInspector").w("Ad Inspector closed/failed: ${error?.message}")
+        }
+    }
+
     /** Dedicated LiveData for customization preview – won't collide with real flows */
     val nativeDashboardPreviewLive = MutableLiveData<ApNativeAd?>()
 
