@@ -10,7 +10,11 @@ import java.io.InputStream
 data class AdRemoteConfig(
     val ads: Map<String, AdUnitConfig> = emptyMap(),
     /** Master switch from the top-level `ads_enabled`; false disables every ad in the app. */
-    val adsEnabled: Boolean = true
+    val adsEnabled: Boolean = true,
+    /** Parsed `ads_by_day` whitelist (day -> allowed ad keys); already applied to [ads]. */
+    val adsByDay: Map<String, List<String>> = emptyMap(),
+    /** Parsed `inter_interval_by_day` (day -> seconds between inter ads). */
+    val interIntervalByDay: Map<String, Int> = emptyMap()
 ) {
     companion object {
         const val KEY_ADS_ENABLED = "ads_enabled"

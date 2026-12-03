@@ -448,14 +448,22 @@ object AdsManager {
         if (interstitial != null && interstitial.isReady && !AppPurchase.getInstance()
                 .isPurchased(context) && allowShow
         ) {
-            NotesAd.getInstance()
-                .forceShowInterstitial(context, interstitial, object : AdCallback() {
-                    override fun onNextAction() {
-                        super.onNextAction()
-                        interWelcomeAdLive = MutableLiveData()
-                        onAction()
-                    }
-                }, false)
+            // Welcome inter is exempt from the day-wise gap: lift it for this one call only.
+            val adConfig = NotesAd.getInstance().adConfig
+            val gap = adConfig.intervalInterstitialAd
+            adConfig.intervalInterstitialAd = 0
+            try {
+                NotesAd.getInstance()
+                    .forceShowInterstitial(context, interstitial, object : AdCallback() {
+                        override fun onNextAction() {
+                            super.onNextAction()
+                            interWelcomeAdLive = MutableLiveData()
+                            onAction()
+                        }
+                    }, false)
+            } finally {
+                adConfig.intervalInterstitialAd = gap
+            }
         } else {
             onAction()
         }

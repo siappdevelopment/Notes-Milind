@@ -77,6 +77,12 @@ public class SharePreferenceUtils {
         return pre.getLong(KEY_LAST_IMPRESSION_INTERSTITIAL_TIME, 0);
     }
 
+    /** Forgets the last inter impression, so the first inter of a new process is not held back by the gap. */
+    public static void resetLastImpressionInterstitialTime(Context context) {
+        SharedPreferences pre = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        pre.edit().putLong(KEY_LAST_IMPRESSION_INTERSTITIAL_TIME, 0).apply();
+    }
+
     public static void setLastImpressionInterstitialTime(Context context) {
         SharedPreferences pre = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         pre.edit().putLong(KEY_LAST_IMPRESSION_INTERSTITIAL_TIME, System.currentTimeMillis()).apply();

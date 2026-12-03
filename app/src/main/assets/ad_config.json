@@ -1,5 +1,7 @@
 {
   "ads_enabled": true,
+  "inter_interval_by_day": {"1": 300, "2": 240, "3": 180, "default": 120},
+  "ads_by_day": {"default": ["inter_splash", "inter_splash_uninstall", "banner_splash", "banner_splash_uninstall", "open_resume", "native_language_1", "native_language_1_click", "native_language_2", "native_language_2_click", "native_onboarding_1_1", "native_onboarding_2_1", "native_onboarding_1_2", "native_onboarding_1_3", "native_onboarding_2_2", "native_onboarding_2_3", "native_onboarding_fullscreen_1_3", "native_onboarding_fullscreen_2_3", "native_onboarding_fullscreen_1_4", "native_onboarding_fullscreen_2_4", "native_permission", "home_screen", "create_note", "native_drawing", "inter_bottom_nav", "inter_screen_open", "inter_onboarding", "banner_home", "native_survey", "native_confirm_uninstall", "native_welcome", "inter_welcome", "inter_home", "reward_example", "setting_screen", "set_password_screen", "other_screen"]},
   "onboarding_count": 3,
   "onboarding_repeat_count": 2,
   "screen_flow": [
@@ -303,13 +305,11 @@
   "inter_bottom_nav": {
     "id": "ca-app-pub-3940256099942544/1033173712",
     "isEnable": false,
-    "clickCount": 5,
     "enable_ua_check": false
   },
   "inter_screen_open": {
     "id": "ca-app-pub-3940256099942544/1033173712",
     "isEnable": true,
-    "clickCount": 5,
     "enable_ua_check": false
   },
   "inter_onboarding": {

@@ -173,10 +173,12 @@ class GlobalApp : ADSAppManage() {
         adConfig.adjustConfig = AdjustConfig(true, resources.getString(R.string.adjust_token))
         adConfig.facebookClientToken = resources.getString(R.string.facebook_client_token)
         adConfig.adjustTokenTiktok = resources.getString(R.string.event_token)
-        adConfig.intervalInterstitialAd = 35
+        adConfig.intervalInterstitialAd = 0
         adConfig.idAdResume = ""
 
         NotesAd.getInstance().init(this, adConfig)
+        // The inter gap is per process: a cold start shows the first inter straight away.
+        com.ads.module.util.SharePreferenceUtils.resetLastImpressionInterstitialTime(this)
 
         Admob.getInstance().setDisableAdResumeWhenClickAds(true)
         Admob.getInstance().setOpenActivityAfterShowInterAds(false)

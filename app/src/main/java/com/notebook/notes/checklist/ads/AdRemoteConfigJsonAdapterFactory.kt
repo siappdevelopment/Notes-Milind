@@ -5,6 +5,8 @@ import com.squareup.moshi.JsonReader
 import com.squareup.moshi.JsonWriter
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
+import com.notebook.notes.checklist.di.GlobalApp
+import timber.log.Timber
 import java.lang.reflect.Type
 import java.util.Locale
 
@@ -29,12 +31,18 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                 }
                 val adsMap = mutableMapOf<String, AdUnitConfig>()
                 var adsEnabled = true
+                var adsByDay: Map<String, List<String>> = emptyMap()
+                var interIntervalByDay: Map<String, Int> = emptyMap()
                 reader.beginObject()
                 while (reader.hasNext()) {
                     val key = reader.nextName()
                     // Flow settings such as `onboarding_repeat_count` sit beside the ad units as plain
                     // values; only objects are ad units, so skip the rest instead of failing the parse.
-                    if (reader.peek() == JsonReader.Token.BEGIN_OBJECT) {
+                    if (key == AdDayFilter.KEY_ADS_BY_DAY) {
+                        adsByDay = readAdsByDay(reader)
+                    } else if (key == AdDayFilter.KEY_INTER_INTERVAL_BY_DAY) {
+                        interIntervalByDay = readIntervalByDay(reader)
+                    } else if (reader.peek() == JsonReader.Token.BEGIN_OBJECT) {
                         adsMap[key] = readAdUnitConfig(reader)
                     } else if (key == AdRemoteConfig.KEY_ADS_ENABLED && reader.peek() == JsonReader.Token.BOOLEAN) {
                         adsEnabled = reader.nextBoolean()
@@ -44,8 +52,65 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                 }
                 reader.endObject()
                 // Master switch: every unit is forced off, so no ad can load whatever its own isEnable says.
-                val units = if (adsEnabled) adsMap else adsMap.mapValues { it.value.copy(isEnable = false) }
-                return AdRemoteConfig(ads = units, adsEnabled = adsEnabled)
+                var units = if (adsEnabled) adsMap else adsMap.mapValues { it.value.copy(isEnable = false) }
+                // Day-wise whitelist: ads not listed for today (or "default") are switched off.
+                if (adsEnabled && adsByDay.isNotEmpty()) {
+                    val day = AdDayFilter.currentDay(GlobalApp.instance)
+                    units = AdDayFilter.apply(units, adsByDay, day)
+                    Timber.d("ads_by_day: day=%d, enabled units=%s", day, units.filterValues { it.isEnable }.keys)
+                }
+                return AdRemoteConfig(
+                    ads = units,
+                    adsEnabled = adsEnabled,
+                    adsByDay = adsByDay,
+                    interIntervalByDay = interIntervalByDay
+                )
+            }
+
+            /** Reads `{ "1": 300, "default": 120 }` (seconds); non-number entries are skipped, not fatal. */
+            private fun readIntervalByDay(reader: JsonReader): Map<String, Int> {
+                if (reader.peek() != JsonReader.Token.BEGIN_OBJECT) {
+                    reader.skipValue()
+                    return emptyMap()
+                }
+                val result = mutableMapOf<String, Int>()
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    val day = reader.nextName()
+                    if (reader.peek() == JsonReader.Token.NUMBER) {
+                        result[day] = reader.nextDouble().toInt().coerceAtLeast(0)
+                    } else {
+                        reader.skipValue()
+                    }
+                }
+                reader.endObject()
+                return result
+            }
+
+            /** Reads `{ "1": ["key", ...], "default": [...] }`; bad entries are skipped, not fatal. */
+            private fun readAdsByDay(reader: JsonReader): Map<String, List<String>> {
+                if (reader.peek() != JsonReader.Token.BEGIN_OBJECT) {
+                    reader.skipValue()
+                    return emptyMap()
+                }
+                val result = mutableMapOf<String, List<String>>()
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    val day = reader.nextName()
+                    if (reader.peek() == JsonReader.Token.BEGIN_ARRAY) {
+                        val keys = mutableListOf<String>()
+                        reader.beginArray()
+                        while (reader.hasNext()) {
+                            if (reader.peek() == JsonReader.Token.STRING) keys.add(reader.nextString()) else reader.skipValue()
+                        }
+                        reader.endArray()
+                        result[day] = keys
+                    } else {
+                        reader.skipValue()
+                    }
+                }
+                reader.endObject()
+                return result
             }
 
             override fun toJson(writer: JsonWriter, value: AdRemoteConfig?) {
@@ -65,7 +130,6 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                 var heightCTA = 45
                 var positionCTA = "BOTTOM"
                 var components: List<String> = listOf("icon_headline", "body", "media", "cta")
-                var clickCount = 1
                 var type = "native"
                 var bannerId = ""
                 var nativeId = ""
@@ -80,7 +144,6 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                         "heightCTA" -> heightCTA = readHeightValue(reader)
                         "positionCTA" -> positionCTA = safeNextString(reader, "BOTTOM").uppercase(Locale.US)
                         "components" -> components = readComponentsList(reader)
-                        "clickCount" -> clickCount = readHeightValue(reader).coerceAtLeast(1)
                         "type" -> type = safeNextString(reader, "native").lowercase(Locale.US)
                         "bannerId" -> bannerId = safeNextString(reader, "")
                         "nativeId" -> nativeId = safeNextString(reader, "")
@@ -97,7 +160,6 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                     heightCTA = heightCTA,
                     positionCTA = positionCTA,
                     components = components,
-                    clickCount = clickCount,
                     type = type,
                     bannerId = bannerId,
                     nativeId = nativeId

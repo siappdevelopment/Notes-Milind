@@ -28,6 +28,7 @@ import com.ads.module.billing.AppPurchase
 import com.ads.module.funtion.AdCallback
 import com.notebook.notes.checklist.ads.inter_splash_uninstall
 import com.notebook.notes.checklist.ads.open_resume
+import com.notebook.notes.checklist.ads.AdDayFilter
 import com.notebook.notes.checklist.ads.AdRemoteConfig
 import com.notebook.notes.checklist.ads.AppConstants
 import com.notebook.notes.checklist.ads.AppLinksConfigApplier
@@ -167,6 +168,7 @@ open class BActivity : AppCompatActivity() {
         splashLog("checkRemoteConfigResult (config applied, ads preload starts)")
         val adsJson = RemoteConfigUtils.getAdRemoteConfig()
         AdRemoteConfig.initialize(this, adsJson)
+        AdDayFilter.applyInterInterval(this, AdRemoteConfig.getInstance().interIntervalByDay)
         AppLinksConfigApplier.apply(this, adsJson)
         // Same master switch for the legacy ads, which gate on getAds_Free() rather than AdUnitConfig.
         ADSMainClass.initAppContext(this)
