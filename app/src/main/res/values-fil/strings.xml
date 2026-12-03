@@ -5,8 +5,6 @@
     <string name="welcome_to_notes">Maligayang pagdating sa Mga Tala</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">I-capture ang iyong mga ideya, gawain, at mahahalagang sandali sa isang lugar.</string>
     <string name="allow">Payagan</string>
-    <string name="call_permission">Permiso sa Tawag</string>
-    <string name="allow_call_permission_dec">Payagan ang permiso sa tawag upang mabilis na ma-access at mapamahalaan ng app ang mga tala habang tumatawag.</string>
     <string name="overlay_permission">Permiso sa Overlay</string>
     <string name="allow_overlay_permission_dec">Payagan ang permiso sa overlay upang ipakita ang mga tala at mabilis na aksyon sa ibabaw ng ibang mga app para sa isang maayos na karanasan.</string>
 
@@ -544,7 +542,6 @@
     <string name="required_permission">Kailangang Permiso</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Ibigay ang permiso upang matiyak na ang lahat ay\ngagagana nang maayos.</string>
     <string name="phone_call">Tawag sa Telepono</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Ibigay ang permiso sa tawag upang makilala ang mga tumatawag at mapabuti ang karanasan sa pagtawag.</string>
     <string name="notification">Abiso</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">I-enable ang mga paalala upang makakuha ng napapanahong abiso at hindi makaligtaan ang mahahalagang tala.</string>
 

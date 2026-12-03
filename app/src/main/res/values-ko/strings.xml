@@ -6,8 +6,6 @@
     <string name="welcome_to_notes">노트에 오신 것을 환영합니다</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">아이디어, 작업 및 중요한 순간을 한 곳에 기록하세요.</string>
     <string name="allow">허용</string>
-    <string name="call_permission">통화 권한</string>
-    <string name="allow_call_permission_dec">통화 중에 앱이 노트에 빠르게 액세스하고 관리할 수 있도록 통화 권한을 허용하세요.</string>
     <string name="overlay_permission">오버레이 권한</string>
     <string name="allow_overlay_permission_dec">원활한 경험을 위해 다른 앱 위에 노트와 빠른 작업을 표시하도록 오버레이 권한을 허용하세요.</string>
 
@@ -544,7 +542,6 @@
     <string name="required_permission">필수 권한</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">모든 것이\n원활하게 작동하도록 권한을 부여하세요.</string>
     <string name="phone_call">전화 통화</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">발신자를 식별하고 통화 경험을 개선하기 위해 통화 권한을 부여하세요.</string>
     <string name="notification">알림</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">적시에 알림을 받고 중요한 노트를 놓치지 않도록 리마인더를 활성화하세요.</string>
 

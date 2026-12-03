@@ -102,9 +102,6 @@ class SplashActivity : BActivity() {
             when (lastPermission) {
                 Manifest.permission.POST_NOTIFICATIONS ->
                     ADSUtilitis.trackScreen(this, "Notification_Allow")
-                Manifest.permission.CALL_PHONE,
-                Manifest.permission.READ_PHONE_STATE ->
-                    ADSUtilitis.trackScreen(this, "Call_Phone_Allow")
             }
             // Continue regardless of allow / deny.
             requestNextSplashPermission()

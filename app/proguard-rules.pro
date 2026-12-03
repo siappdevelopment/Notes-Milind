@@ -57,7 +57,6 @@
 -keep class com.notebook.notes.checklist.reminder.ReminderAlarmReceiver { *; }
 -keep class com.notebook.notes.checklist.reminder.BootCompletedReceiver { *; }
 -keep class com.notebook.notes.checklist.Advertisement.MyFirebaseMessagingService { *; }
--keep class com.notebook.notes.checklist.Advertisement.CallendClass.PhoneCallStateService { *; }
 -keep class com.notebook.notes.checklist.Advertisement.Overlay.DailyNotificationReceiver { *; }
 -keep class com.notebook.notes.checklist.CallFunction.Notification.RemindReceiver { *; }
 

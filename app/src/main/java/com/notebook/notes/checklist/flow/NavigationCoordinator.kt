@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.util.Log
 import com.notebook.notes.checklist.R
-import com.notebook.notes.checklist.ui.activity.CallPermissionActivity
 import com.notebook.notes.checklist.ui.activity.HomeActivity
 import com.notebook.notes.checklist.ui.activity.LanguageActivity
 import com.notebook.notes.checklist.ui.activity.Onboarding1Activity
@@ -25,10 +24,6 @@ class NavigationCoordinator @Inject constructor() {
         from.startActivity(Intent(from, target))
         // Hold both windows so consecutive flow steps don't flash the launcher.
         from.overridePendingTransition(R.anim.flow_fade_in, R.anim.flow_fade_out)
-    }
-
-    fun openCallPermission(from: Activity) {
-        from.startActivity(Intent(from, CallPermissionActivity::class.java))
     }
 
     fun openOverlayPermission(from: Activity) {

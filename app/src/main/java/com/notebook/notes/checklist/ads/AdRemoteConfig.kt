@@ -99,6 +99,7 @@ data class AdRemoteConfig(
                     return fromJson(json)
                 } catch (e: Exception) {
                     // Fallback to assets if JSON parsing fails
+                    android.util.Log.e("RemoteConfigUtils", "Firebase ad JSON could NOT be parsed -> using bundled asset instead: ${e.message}", e)
                 }
             }
             return fromAssets(context, fileName)

@@ -7,8 +7,6 @@
     <string name="welcome_to_notes">NOTLAR\'A HOŞ GELDİNİZ</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">Fikirlerinizi, görevlerinizi ve önemli anlarınızı tek bir yerde toplayın.</string>
     <string name="allow">İzin Ver</string>
-    <string name="call_permission">Arama İzni</string>
-    <string name="allow_call_permission_dec">Aramalar sırasında notlara hızlıca erişmek ve bunları yönetmek için arama izni verin.</string>
     <string name="overlay_permission">Diğer Uygulamaların Üzerinde Gösterilme İzni</string>
     <string name="allow_overlay_permission_dec">Kullanım kolaylığı sağlamak adına notları ve hızlı eylemleri diğer uygulamaların üzerinde göstermek için izin verin.</string>
 
@@ -546,7 +544,6 @@
     <string name="required_permission">Gerekli İzinler</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Her şeyin sorunsuz çalıştığından emin olmak için\nizin verin.</string>
     <string name="phone_call">Telefon Araması</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Arayanları tanımlamak ve arama deneyimini iyileştirmek için arama izni verin.</string>
     <string name="notification">Bildirim</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">Zamanında uyarılar almak ve önemli notları kaçırmamak için hatırlatıcıları etkinleştirin.</string>
 

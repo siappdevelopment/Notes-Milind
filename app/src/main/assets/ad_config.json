@@ -400,33 +400,5 @@
     "bannerId": "ca-app-pub-3940256099942544/6300978111",
     "nativeId": "ca-app-pub-3940256099942544/2247696110",
     "enable_ua_check": false
-  },
-  "callend_screen": {
-    "is_call_end_show": true,
-    "app_logo_show": false,
-    "is_callend_bottom_ad_show": true,
-    "callend_bottom_ads_type": "banner",
-    "callend_banner_ad_id": "ca-app-pub-3940256099942544/6300978111",
-    "callend_native_ad_id": "ca-app-pub-3940256099942544/2247696110",
-    "notification_install_days": 1,
-    "notification_call_install_days": 1,
-    "notification_call_overlay_install_days": 1,
-    "All_allow_permission_show_fb_notification": true,
-    "close_button_show_on_full_native_ads": false,
-    "country_get_with_ip": false,
-    "notification_country": [],
-    "notification_call_country": [],
-    "notification_call_overlay_country": [],
-    "call_end_bacK_inter": {
-      "call_end_inter_ads_show": false,
-      "notification_screen_back_ads_show": false,
-      "callend_again_open_count": 2,
-      "call_end_inter_ads_type": "inter",
-      "callend_inter_ad_id": "ca-app-pub-3940256099942544/1033173712",
-      "call_end_inter_day_count": 25,
-      "call_end_inter_active_total_show_count": 3,
-      "call_end_inter_ads_show_country": [],
-      "call_end_inter_ads_exclude_country": []
-    }
   }
 }

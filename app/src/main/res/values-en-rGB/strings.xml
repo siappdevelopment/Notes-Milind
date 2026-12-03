@@ -6,8 +6,6 @@
     <string name="welcome_to_notes">Welcome to Notes</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">Capture your ideas, tasks, and important moments in one place.</string>
     <string name="allow">Allow</string>
-    <string name="call_permission">Call Permission</string>
-    <string name="allow_call_permission_dec">Allow call permission so the app can help you quickly access and manage notes during phone calls.</string>
     <string name="overlay_permission">Overlay Permission</string>
     <string name="allow_overlay_permission_dec">Allow overlay permission to show notes and quick actions over other apps for a seamless experience.</string>
 
@@ -545,7 +543,6 @@
     <string name="required_permission">Required Permission</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Grant permission to make sure everything\nworks smoothly.</string>
     <string name="phone_call">Phone Call</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Grant call permission to identity callers and improve calling experience.</string>
     <string name="notification">Notification</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">Enable reminders to get timely alerts and never miss important notes.</string>
 

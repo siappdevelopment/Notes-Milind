@@ -102,7 +102,7 @@ object RemoteConfigUtils {
                     Log.d(TAG, "Fetch complete: activated=${task.result}, $AD_REMOTE_CONFIG source=${sourceName(source)}")
                     logFetchedData()
                 } else {
-                    Log.w(TAG, "Fetch failed; using defaults/cached values", task.exception)
+                    Log.e(TAG, "FETCH FAILED -> app will use DEFAULT/bundled config. reason=${task.exception?.message}", task.exception)
                 }
                 listener.loadSuccess()
                 completed = true

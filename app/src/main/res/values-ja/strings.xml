@@ -4,8 +4,6 @@
     <string name="welcome_to_notes">ノートへようこそ</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">アイデア、タスク、大切な瞬間を一か所に記録しましょう。</string>
     <string name="allow">許可</string>
-    <string name="call_permission">通話権限</string>
-    <string name="allow_call_permission_dec">通話権限を許可すると、電話中にアプリがノートにすばやくアクセスして管理できるようになります。</string>
     <string name="overlay_permission">オーバーレイ権限</string>
     <string name="allow_overlay_permission_dec">オーバーレイ権限を許可すると、他のアプリの上にノートやクイックアクションを表示してシームレスな体験を提供します。</string>
 
@@ -542,7 +540,6 @@
     <string name="required_permission">必要な権限</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">すべてが\nスムーズに動作することを確認するために権限を付与してください。</string>
     <string name="phone_call">電話</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">発信者を識別し通話体験を向上させるために通話権限を付与してください。</string>
     <string name="notification">通知</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">タイムリーなアラートを受け取り、重要なノートを見逃さないためにリマインダーを有効にしてください。</string>
 

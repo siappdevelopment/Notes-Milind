@@ -6,8 +6,6 @@
     <string name="welcome_to_notes">Willkommen bei Notizen</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">Halten Sie Ihre Ideen, Aufgaben und wichtigen Momente an einem Ort fest.</string>
     <string name="allow">Zulassen</string>
-    <string name="call_permission">Anrufberechtigung</string>
-    <string name="allow_call_permission_dec">Erlauben Sie die Anrufberechtigung, damit die App Ihnen während Telefonaten schnell helfen kann, auf Notizen zuzugreifen und sie zu verwalten.</string>
     <string name="overlay_permission">Overlay-Berechtigung</string>
     <string name="allow_overlay_permission_dec">Erlauben Sie die Overlay-Berechtigung, um Notizen und Schnellaktionen über anderen Apps anzuzeigen und so ein nahtloses Erlebnis zu bieten.</string>
 
@@ -544,7 +542,6 @@
     <string name="required_permission">Erforderliche Berechtigung</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Erteilen Sie die Berechtigung, um sicherzustellen, dass alles\nreibungslos funktioniert.</string>
     <string name="phone_call">Telefonanruf</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Erteilen Sie die Anrufberechtigung, um Anrufer zu identifizieren und das Anruferlebnis zu verbessern.</string>
     <string name="notification">Benachrichtigung</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">Aktivieren Sie Erinnerungen, um rechtzeitige Benachrichtigungen zu erhalten und keine wichtigen Notizen zu verpassen.</string>
 

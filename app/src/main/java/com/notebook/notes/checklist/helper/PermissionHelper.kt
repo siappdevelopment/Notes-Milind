@@ -26,20 +26,6 @@ class PermissionHelper @Inject constructor(
     }
 
     /**
-     * Check Phone Call Permission
-     */
-    fun checkPhoneCallPermission(activity: Activity): PermissionStatus {
-        return getPermissionStatus(activity, Manifest.permission.CALL_PHONE)
-    }
-
-    /**
-     * Check Phone State Permission
-     */
-    fun checkPhoneStatePermission(activity: Activity): PermissionStatus {
-        return getPermissionStatus(activity, Manifest.permission.READ_PHONE_STATE)
-    }
-
-    /**
      * Check Notification Permission (Android 13+)
      */
     fun checkNotificationPermission(activity: Activity): PermissionStatus {

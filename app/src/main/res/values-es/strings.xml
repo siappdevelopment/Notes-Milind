@@ -6,8 +6,6 @@
     <string name="welcome_to_notes">Bienvenido a Notas</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">Captura tus ideas, tareas y momentos importantes en un solo lugar.</string>
     <string name="allow">Permitir</string>
-    <string name="call_permission">Permiso de llamadas</string>
-    <string name="allow_call_permission_dec">Permite el acceso a llamadas para que la aplicación te ayude a acceder y gestionar notas rápidamente durante las llamadas telefónicas.</string>
     <string name="overlay_permission">Permiso de superposición</string>
     <string name="allow_overlay_permission_dec">Permite la superposición para mostrar notas y acciones rápidas sobre otras aplicaciones para una experiencia fluida.</string>
 
@@ -544,7 +542,6 @@
     <string name="required_permission">Permiso requerido</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Concede el permiso para asegurarte de que todo\nfuncione correctamente.</string>
     <string name="phone_call">Llamada telefónica</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Concede permiso de llamada para identificar llamantes y mejorar la experiencia.</string>
     <string name="notification">Notificación</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">Activa los recordatorios para recibir alertas oportunas y no perder notas importantes.</string>
 

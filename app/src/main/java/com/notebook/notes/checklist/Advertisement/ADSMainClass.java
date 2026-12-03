@@ -63,15 +63,9 @@ public class ADSMainClass {
 
     public static String NavigationShow = "NavigationShow";
 
-    public static String CallEndShow5 = "CallEndShow5";
-    public static String CallEndShow100 = "CallEndShow100";
-    public static String CallEndShowEvent = "CallEndShowEvent";
     public static String CallRetention7Day = "CallRetention7Day";
     public static String CallRetention3Day = "CallRetention3Day";
     public static String CallRetention1Day = "CallRetention1Day";
-    public static String CallEndShow50 = "CallEndShow50";
-    public static String CallEndShow10 = "CallEndShow10";
-    public static String CallEndShow1 = "CallEndShow1";
 
     public static final String LANGUAGE_CODE = "language_code";
     public static final String LANGUAGE_SCREEN = "language_screen";
@@ -81,8 +75,6 @@ public class ADSMainClass {
     public static String lehfv_HomeRetention7Day = "Simple_HomeRetention7Day";
 
     public static String FULL_INTENT_SCREEN_CLOSE_TIME = "full_Intent_screen_close_time";
-    public static String MESSAGE_CALLEND_SHOW = "message_callend_show";
-    public static String MESSAGE_CALLEND_AD_SHOW = "message_callend_ad_show";
 
 
     public static String LANGUAGE_SCREEN_BANNER = "language_screen_banner";
@@ -108,9 +100,6 @@ public class ADSMainClass {
     public static String CREATE_NOTES_SCREEN_NATIVE2 = "create_notes_screen_native2";
     public static String CREATE_NOTES_SCREEN_INTER = "create_notes_screen_inter";
 
-    public static String CALL_END_BANNER = "callend_banner_ad_id";
-    public static String CALL_END_Native = "callend_native_ad_id";
-    public static String CALL_END_Inter = "callend_inter_ad_id";
     //Test
     public static String APP_OPEN_ID = "app_open_id";
     public static String splash_banner_id = "splash_banner_id";
@@ -151,16 +140,9 @@ public class ADSMainClass {
 
     private static final String AppOpenBackgroundShow = "AppOpenBackgroundShow";
 
-    public static String call_end_last_ad_date = "call_end_last_ad_date";
-    public static String call_end_ad_count_today = "call_end_ad_count_today";
-    public static String call_end_last_ad_timestamp = "call_end_last_ad_timestamp";
     public static String update_last_show_date = "update_last_show_date";
     public static String update_show_count_today = "update_show_count_today";
 
-    public static String IsShowCallEnd = "is_call_end_show";
-    public static String CALL_END_INTER_DAY_COUNT = "call_end_inter_day_count";
-    public static String CALL_END_INTER_SHOW_COUNT = "call_end_inter_show_count";
-    public static String CALL_END_AGAIN_OPEN_COUNT_VALUE = "call_end_again_open_count_value";
     private static final String InterAdsShow = "InterAdsShow";
     private static final String InterAdsOnBackShow = "InterAdsOnBackShow";
     public static String APP_INSTALL_DATE = "app_install_date";
@@ -207,9 +189,6 @@ public class ADSMainClass {
     private static final String AddAlarmAdsType = "AddAlarmAdsType";
     private static final String SettingAdsType = "SettingAdsType";
     private static final String QuickAdsType = "QuickAdsType";
-    public static String CallEndBottomAdsShow = "CallEndBottomAdsShow";
-    public static String CallEndInterAdsShow = "CallEndInterAdsShow";
-    public static String CallEndBottomAdsType = "CallEndBottomAdsType";
 
     public static String OtherAdsType = "OtherAdsType";
     public static String OtherAdsShow = "OtherAdsShow";
@@ -230,13 +209,9 @@ public class ADSMainClass {
     private static final String RewardedAdsShow = "RewardedAdsShow";
     public static String RewardedAdsLoadType = "RewardedAdsLoadType";
 
-    public static String CALL_END_INTER_ADS_SHOW_COUNTRIES = "call_end_inter_ads_show_country";
-    public static String CALL_END_INTER_ADS_EXCLUDE_COUNTRIES = "call_end_inter_ads_exclude_country";
-    public static String CALL_END_INTER_ADS_TYPE = "call_end_inter_ads_type";
     public static String NOTIFICATION_SCREEN_BACK_ADS_SHOW = "notification_screen_back_ads_show";
     public static String IP_COUNTRY_NAME = "ip_country_name";
     public static String COUNTRY_GET_WITH_IP = "country_get_with_ip";
-    public static String CALL_END_APP_LOGO_SHOW = "CALL_END_APP_LOGO_SHOW";
     public static String conl_Dialer_Permission = "AdEvent_Mains_dialer_Permission";
     public static String lkepv___CallerIdDefault = "AdEvent_Mains_CallerIdDefault";
     public static String defultapp = "defultapp";
@@ -713,37 +688,21 @@ public class ADSMainClass {
         ADSPrefManage().edit().putString(QuickAdsType, value).apply();
     }
 
-    public static boolean getCallEndBottomAdsShow() {
-        return ADSPrefManage().getBoolean(CallEndBottomAdsShow, false);
-    }
 
-    public static void setCallEndBottomAdsShow(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndBottomAdsShow, value).apply();
-    }
 
-    public static boolean getCallEndInterAdsShow() {
-        return ADSPrefManage().getBoolean(CallEndInterAdsShow, false);
-    }
 
-    public static void setCallEndInterAdsShow(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndInterAdsShow, value).apply();
-    }
 
-    public static String getCallEndBottomAdsType() {
-        return ADSPrefManage().getString(CallEndBottomAdsType, "native");
-    }
 
-    public static void setCallEndBottomAdsType(String value) {
-        ADSPrefManage().edit().putString(CallEndBottomAdsType, value).apply();
-    }
 
-    public static String getCallEndInterAdsType() {
-        return ADSPrefManage().getString(CALL_END_INTER_ADS_TYPE, "inter");
-    }
 
-    public static void setCallEndInterAdsType(String value) {
-        ADSPrefManage().edit().putString(CALL_END_INTER_ADS_TYPE, value).apply();
-    }
+
+
+
+
+
+
+
+
 
     public static boolean getNotificationScreenBackAdsShow() {
         return ADSPrefManage().getBoolean(NOTIFICATION_SCREEN_BACK_ADS_SHOW, false);
@@ -777,13 +736,9 @@ public class ADSMainClass {
         ADSPrefManage().edit().putBoolean(COUNTRY_GET_WITH_IP, value).apply();
     }
 
-    public static boolean getCallEndLogoShow() {
-        return ADSPrefManage().getBoolean(CALL_END_APP_LOGO_SHOW, false);
-    }
 
-    public static void setCallEndLogoShow(boolean value) {
-        ADSPrefManage().edit().putBoolean(CALL_END_APP_LOGO_SHOW, value).apply();
-    }
+
+
 
     public static boolean getInAppUpdateShow() {
         return ADSPrefManage().getBoolean("in_app_update_show", false);
@@ -945,101 +900,46 @@ public class ADSMainClass {
         return false;
     }
 
-    public static String getCallEndLastAdDate() {
-        return ADSPrefManage().getString(call_end_last_ad_date, "");
-    }
-
-    public static void setCallEndLastAdDate(String value) {
-        ADSPrefManage().edit().putString(call_end_last_ad_date, value).apply();
-    }
 
 
-    public static int getCallEndAdCountToday() {
-        return ADSPrefManage().getInt(call_end_ad_count_today, 0);
-    }
 
-    public static void setCallEndAdCountToday(int value) {
-        ADSPrefManage().edit().putInt(call_end_ad_count_today, value).apply();
-    }
 
-    public static long getCallEndLastAdTimestamp() {
-        return ADSPrefManage().getLong(call_end_last_ad_timestamp, 0L);
-    }
 
-    public static void setCallEndLastAdTimestamp(long value) {
-        ADSPrefManage().edit().putLong(call_end_last_ad_timestamp, value).apply();
-    }
+
+
+
+
+
+
+
 
     private static String getTodayDateString() {
         return new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(new java.util.Date());
     }
 
-    private static void resetCallEndAdDailyCounters() {
-        setCallEndAdCountToday(0);
-        setCallEndLastAdTimestamp(0L);
-    }
 
-    private static boolean isCallEndAdSlotAvailable(int maxCount, int currentCount) {
-        if (maxCount <= 0) return false;
-        // 1st ad of the day — available immediately
-        if (currentCount <= 0) return true;
 
-        long lastAdTime = getCallEndLastAdTimestamp();
-        if (lastAdTime <= 0) return true;
 
-        // Only apply gap when last ad was shown today (previous day does not carry over)
-        String todayDate = getTodayDateString();
-        String lastAdDay = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
-                .format(new java.util.Date(lastAdTime));
-        if (!todayDate.equals(lastAdDay)) return true;
 
-        long slotDurationMs = (24L * 60 * 60 * 1000) / maxCount;
-        return (System.currentTimeMillis() - lastAdTime) >= slotDurationMs;
-    }
 
-    public static boolean getIsShowCallEnd() {
-        return ADSPrefManage().getBoolean(IsShowCallEnd, false);
-    }
 
-    public static void setIsShowCallEnd(boolean value) {
-        ADSPrefManage().edit().putBoolean(IsShowCallEnd, value).apply();
-    }
 
-    public static void setCallEndInterDayCount(int value) {
-        ADSPrefManage().edit().putInt(CALL_END_INTER_DAY_COUNT, value).apply();
-    }
 
-    public static int getCallEndInterDayCount() {
-        return ADSPrefManage().getInt(CALL_END_INTER_DAY_COUNT, 0);
-    }
 
-    public static void setCallEndInterShowCount(int value) {
-        ADSPrefManage().edit().putInt(CALL_END_INTER_SHOW_COUNT, value).apply();
-    }
 
-    public static int getCallEndAgainOpenCount() {
-        return ADSPrefManage().getInt(CALL_END_AGAIN_OPEN_COUNT_VALUE, 0);
-    }
 
-    public static void setCallEndAgainOpenCount(int value) {
-        ADSPrefManage().edit().putInt(CALL_END_AGAIN_OPEN_COUNT_VALUE, value).apply();
-    }
 
-    public static int getCallEndInterShowCount() {
-        return ADSPrefManage().getInt(CALL_END_INTER_SHOW_COUNT, 0);
-    }
 
-    public static void setCallEndAdCountries(List<String> countries) {
-        String json = new Gson().toJson(countries);
-        ADSPrefManage().edit().putString(CALL_END_INTER_ADS_SHOW_COUNTRIES, json).apply();
-    }
 
-    public static List<String> getCallEndAdCountries() {
-        String json = ADSPrefManage().getString(CALL_END_INTER_ADS_SHOW_COUNTRIES, "[]");
-        Type type = new TypeToken<ArrayList<String>>() {
-        }.getType();
-        return new Gson().fromJson(json, type);
-    }
+
+
+
+
+
+
+
+
+
 
     public static String getDeviceCountry(Context context) {
         if (getCountryGetWithIp() && !getIpCountryName().isEmpty()) {
@@ -1069,116 +969,26 @@ public class ADSMainClass {
         }
     }
 
-    public static void setCallEndAdExcludeCountries(List<String> countries) {
-        String json = new Gson().toJson(countries);
-        ADSPrefManage().edit().putString(CALL_END_INTER_ADS_EXCLUDE_COUNTRIES, json).apply();
-    }
-
-    public static List<String> getCallEndAdExcludeCountries() {
-        String json = ADSPrefManage().getString(CALL_END_INTER_ADS_EXCLUDE_COUNTRIES, "[]");
-        Type type = new TypeToken<ArrayList<String>>() {
-        }.getType();
-        return new Gson().fromJson(json, type);
-    }
-
-    public static boolean isCountryAllowedForCallEnd(Context context) {
-        String currentCountry = getDeviceCountry(context);
-        List<String> excludedCountries = getCallEndAdExcludeCountries();
-        if (excludedCountries != null) {
-            for (String country : excludedCountries) {
-                if (country.equalsIgnoreCase(currentCountry)) {
-                    return false; // Exclude list always wins
-                }
-            }
-        }
-        List<String> allowedCountries = getCallEndAdCountries();
-        if (allowedCountries == null || allowedCountries.isEmpty()) {
-            return true; // Default to show if no countries are specified
-        }
-        for (String country : allowedCountries) {
-            if (country.equalsIgnoreCase(currentCountry)) {
-                return true;
-            }
-        }
-        return false;
-    }
 
 
-    public static boolean
-    shouldShowCallEndAd(Context context) {
-        if (!getIsShowCallEnd()) return false;
-        if (getAds_Free()) return false;
-        if (!getCallEndInterAdsShow()) return false;
-
-        int interval = getCallEndInterDayCount();
-        int maxCount = getCallEndInterShowCount();
-
-        if (interval <= 0 || maxCount <= 0) return false;
-
-        // Show ads from install-day threshold onward (e.g. 15 → day 15, 16, 17... continue)
-        if (getDaysSinceInstall() < interval) {
-            return false;
-        }
-
-        boolean isFcmFlow = false;
-        if (context instanceof android.app.Activity) {
-            android.app.Activity activity = (android.app.Activity) context;
-            if (activity.getIntent() != null) {
-                String callType = activity.getIntent().getStringExtra("CallType");
-                isFcmFlow = "Notification".equalsIgnoreCase(callType) || "call_end".equalsIgnoreCase(callType);
-            }
-        }
-
-        if (isFcmFlow) {
-            // Country check only for FCM flow
-            if (!isCountryAllowedForCallEnd(context)) return false;
-        }
-
-        String todayDate = getTodayDateString();
-        String lastDate = getCallEndLastAdDate();
-
-        if (!todayDate.equals(lastDate)) {
-            // New day (12 AM) — fresh setup, 1st ad available immediately
-            resetCallEndAdDailyCounters();
-            return true;
-        }
-
-        int currentCount = getCallEndAdCountToday();
-        if (currentCount >= maxCount) return false;
-        return isCallEndAdSlotAvailable(maxCount, currentCount);
-    }
-
-    public static void updateCallEndAdCount(Context context) {
-        String todayDate = getTodayDateString();
-        String lastDate = getCallEndLastAdDate();
-
-        if (todayDate.equals(lastDate)) {
-            setCallEndAdCountToday(getCallEndAdCountToday() + 1);
-        } else {
-            // New day or first time
-            setCallEndLastAdDate(todayDate);
-            setCallEndAdCountToday(1);
-        }
-        setCallEndLastAdTimestamp(System.currentTimeMillis());
-    }
 
 
-    public static void setMessageCallEndShow(Boolean i) {
-        SharedPreferencesClass.getInstance().setBoolean(MESSAGE_CALLEND_SHOW, i);
-    }
-
-    public static boolean getMessageCallEndShow() {
-        return SharedPreferencesClass.getInstance().getBoolean(MESSAGE_CALLEND_SHOW, false);
-    }
 
 
-    public static void setMessageCallEndADShow(Boolean i) {
-        SharedPreferencesClass.getInstance().setBoolean(MESSAGE_CALLEND_AD_SHOW, i);
-    }
 
-    public static boolean getMessageCallEndADShow() {
-        return SharedPreferencesClass.getInstance().getBoolean(MESSAGE_CALLEND_AD_SHOW, false);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static void setOverlayPermissionNotificationShow(boolean value) {
         ADSPrefManage().edit().putBoolean(OVERLAY_PERMISSION_NOTIFICATION_SHOW, value).apply();
@@ -1274,10 +1084,7 @@ public class ADSMainClass {
         return true; // Granted by default on older versions
     }
 
-    public static boolean isCallStateGranted(Context context) {
-        return androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.READ_PHONE_STATE)
-                == android.content.pm.PackageManager.PERMISSION_GRANTED;
-    }
+
 
     public static boolean isOverlayGranted(Context context) {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
@@ -1286,54 +1093,7 @@ public class ADSMainClass {
         return true;
     }
 
-    /**
-     * Determines if CallEnd performance is allowed based on the 3-scenario plan.
-     * @param context App context
-     * @param isFcmTrigger True if checking for a Firebase Notification, false if for local call event.
-     * @return True if all conditions for the current scenario are met.
-     */
-    public static boolean isCallEndPerformanceAllowed(Context context, boolean isFcmTrigger) {
-        if (!getIsShowCallEnd()) {
-            android.util.Log.d("CallEndCheck", "Blocked: getIsShowCallEnd is false");
-            return false;
-        }
 
-        boolean notif = isNotificationGranted(context);
-        boolean call = isCallStateGranted(context);
-        boolean overlay = isOverlayGranted(context);
-
-        long installDays = getDaysSinceInstall();
-        String currentCountry = getDeviceCountry(context);
-
-        if (notif && call && overlay) {
-            // Scenario 3: All permissions allowed
-            if (isFcmTrigger && !getAllAllowPermissionShowFbNotification()) {
-                return false;
-            }
-            boolean result = checkDaysAndCountry(installDays, getNotificationCallOverlayInstallDays(),
-                    currentCountry, getNotificationCallOverlayCountries(), isFcmTrigger);
-            return result;
-
-        } else if (notif && call) {
-            // Scenario 2: Notification + Call State
-            boolean result = checkDaysAndCountry(installDays, getNotificationCallInstallDays(),
-                    currentCountry, getNotificationCallCountries(), isFcmTrigger);
-            return result;
-
-        } else if (notif) {
-            // Scenario 1: Only Notification
-            if (!isFcmTrigger) {
-                return false;
-            }
-            boolean result = checkDaysAndCountry(installDays, getNotificationInstallDays(),
-                    currentCountry, getNotificationCountries(), isFcmTrigger);
-            android.util.Log.d("CallEndCheck", "Scenario 1 Result: " + result);
-            return result;
-        }
-
-//        android.util.Log.d("CallEndCheck", "Blocked: No matching scenario (possibly no notification permission)");
-        return false;
-    }
 
     private static boolean checkDaysAndCountry(long currentDays, int requiredDays,
                                              String currentCountry, List<String> allowedCountries,
@@ -1498,53 +1258,29 @@ public class ADSMainClass {
     }
 
 
-    public static boolean getCallEndShow50() {
-        return ADSPrefManage().getBoolean(CallEndShow50, false);
-    }
 
-    public static void setCallEndShow50(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndShow50, value).apply();
-    }
 
-    public static boolean getCallEndShow10() {
-        return ADSPrefManage().getBoolean(CallEndShow10, false);
-    }
 
-    public static void setCallEndShow10(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndShow10, value).apply();
-    }
 
-    public static boolean getCallEndShow1() {
-        return ADSPrefManage().getBoolean(CallEndShow1, false);
-    }
 
-    public static void setCallEndShow1(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndShow1, value).apply();
-    }
 
-    public static boolean getCallEndShow5() {
-        return ADSPrefManage().getBoolean(CallEndShow5, false);
-    }
 
-    public static void setCallEndShow5(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndShow5, value).apply();
-    }
 
-    public static boolean getCallEndShow100() {
-        return ADSPrefManage().getBoolean(CallEndShow100, false);
-    }
 
-    public static void setCallEndShow100(boolean value) {
-        ADSPrefManage().edit().putBoolean(CallEndShow100, value).apply();
-    }
 
-    public static int getCallEndShowEvent() {
-        return ADSPrefManage().getInt(CallEndShowEvent, 0);
-    }
 
-    public static void setCallEndShowEvent(int value) {
-        ADSPrefManage().edit().putInt(CallEndShowEvent, value).apply();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static boolean getCallRetention7Day() {
         return ADSPrefManage().getBoolean(CallRetention7Day, false);

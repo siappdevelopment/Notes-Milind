@@ -31,7 +31,6 @@ import com.notebook.notes.checklist.ads.open_resume
 import com.notebook.notes.checklist.ads.AdRemoteConfig
 import com.notebook.notes.checklist.ads.AppConstants
 import com.notebook.notes.checklist.ads.AppLinksConfigApplier
-import com.notebook.notes.checklist.ads.CallEndConfigApplier
 import com.notebook.notes.checklist.ads.RemoteConfigUtils
 import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicBoolean
@@ -168,7 +167,6 @@ open class BActivity : AppCompatActivity() {
         splashLog("checkRemoteConfigResult (config applied, ads preload starts)")
         val adsJson = RemoteConfigUtils.getAdRemoteConfig()
         AdRemoteConfig.initialize(this, adsJson)
-        CallEndConfigApplier.apply(this, adsJson)
         AppLinksConfigApplier.apply(this, adsJson)
         // Same master switch for the legacy ads, which gate on getAds_Free() rather than AdUnitConfig.
         ADSMainClass.initAppContext(this)

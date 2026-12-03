@@ -94,13 +94,6 @@ class PermissionFlowActivity : BaseActivity(), FlowPermissionHost {
             notificationCallback = null
         }
 
-    private val phonePermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-            refreshMissingPermissions()
-            // Granted or denied — request notification next, or move on.
-            continueAfterPhonePermissionResult()
-        }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityPermissionFlowBinding.inflate(layoutInflater)
@@ -111,7 +104,7 @@ class PermissionFlowActivity : BaseActivity(), FlowPermissionHost {
         setupViewPager()
         setupButtons()
 
-        // Call + Notification already granted → show Overlay layout only (no Required page).
+        // Notification already granted → show Overlay layout only (no Required page).
         if (areRequiredPermissionsGranted()) {
             showOverlayOnly()
         } else {
@@ -243,17 +236,6 @@ class PermissionFlowActivity : BaseActivity(), FlowPermissionHost {
     private fun refreshMissingPermissions() {
         val items = mutableListOf<PermissionCardItem>()
 
-        if (permissionHelper.checkPhoneStatePermission(this) !=
-            PermissionHelper.PermissionStatus.GRANTED
-        ) {
-            items += PermissionCardItem(
-                type = PermissionCardType.PHONE,
-                iconRes = R.drawable.ic_call_permission,
-                title = getString(R.string.phone_call),
-                description = getString(R.string.grant_call_permission_to_identity_callers_and_improve_calling_experience)
-            )
-        }
-
         val notifMissing = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 permissionHelper.checkNotificationPermission(this) !=
                 PermissionHelper.PermissionStatus.GRANTED
@@ -271,37 +253,15 @@ class PermissionFlowActivity : BaseActivity(), FlowPermissionHost {
     }
 
     private fun areRequiredPermissionsGranted(): Boolean {
-        val phoneGranted = permissionHelper.checkPhoneStatePermission(this) ==
-                PermissionHelper.PermissionStatus.GRANTED
         val notifGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                 permissionHelper.checkNotificationPermission(this) ==
                 PermissionHelper.PermissionStatus.GRANTED
-        return phoneGranted && notifGranted
+        return notifGranted
     }
 
     private fun handlePage1Click() {
-        val phoneStatus = permissionHelper.checkPhoneStatePermission(this)
         val notifStatus = permissionHelper.checkNotificationPermission(this)
 
-        if (phoneStatus != PermissionHelper.PermissionStatus.GRANTED) {
-            phonePermissionLauncher.launch(Manifest.permission.READ_PHONE_STATE)
-            return
-        }
-
-        if (notifStatus != PermissionHelper.PermissionStatus.GRANTED &&
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-        ) {
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            return
-        }
-
-        showOverlayOnly()
-    }
-
-    private fun continueAfterPhonePermissionResult() {
-        if (binding.viewPager.currentItem != 0) return
-
-        val notifStatus = permissionHelper.checkNotificationPermission(this)
         if (notifStatus != PermissionHelper.PermissionStatus.GRANTED &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         ) {
@@ -402,7 +362,7 @@ class PermissionFlowActivity : BaseActivity(), FlowPermissionHost {
         notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    private enum class PermissionCardType { PHONE, NOTIFICATION }
+    private enum class PermissionCardType { NOTIFICATION }
 
     private data class PermissionCardItem(
         val type: PermissionCardType,

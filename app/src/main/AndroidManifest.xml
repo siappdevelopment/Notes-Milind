@@ -3,7 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -12,7 +11,6 @@
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
 
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -65,11 +63,6 @@
             android:configChanges="orientation"
             android:exported="true"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.activity.CallPermissionActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.activity.BaseActivity"
             android:exported="false"
@@ -263,40 +256,12 @@
         </service>
 
 
-        <activity
-            android:name=".CallFunction.Activity.CallEndActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:showOnLockScreen="false"
-            android:taskAffinity=""
-            android:theme="@style/TransparentTheme"
-            android:turnScreenOn="false"
-            android:windowSoftInputMode="adjustPan" />
         <provider
             android:name=".Advertisement.PermissionAnalyticsHelper$InitProvider"
             android:authorities="${applicationId}.permission_analytics_init"
             android:exported="false"
             android:initOrder="100" />
 
-        <receiver
-            android:name=".Advertisement.CallendClass.PhoneCallStateService"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter android:priority="998">
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
-                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
-                <action android:name="android.intent.action.PHONE_STATE" />
-                <action android:name="android.intent.action.NEW_OUTGOING_CALL" />
-                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-                <action android:name="com.example.autostart.ACTION_IMPLICIT_BROADCAST" />
-                <action android:name="com.example.autostart.ACTION_EXPLICIT_BROADCAST" />
-
-                <category android:name="com.example.autostart.CATEGORY_AUTOSTART" />
-            </intent-filter>
-        </receiver>
 
         <provider
             android:name=".CallFunction.Other.RemindProviderMain"

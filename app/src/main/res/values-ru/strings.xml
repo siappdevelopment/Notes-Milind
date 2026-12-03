@@ -5,8 +5,6 @@
         <string name="welcome_to_notes">Добро пожаловать в Заметки</string>
         <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">Записывайте свои идеи, задачи и важные моменты в одном месте.</string>
         <string name="allow">Разрешить</string>
-        <string name="call_permission">Разрешение на звонки</string>
-        <string name="allow_call_permission_dec">Разрешите доступ к звонкам, чтобы приложение помогало вам быстро открывать и управлять заметками во время телефонных разговоров.</string>
         <string name="overlay_permission">Разрешение на наложение</string>
         <string name="allow_overlay_permission_dec">Разрешите наложение, чтобы показывать заметки и быстрые действия поверх других приложений для удобства.</string>
 
@@ -543,7 +541,6 @@
     <string name="required_permission">Необходимое разрешение</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Предоставьте разрешение, чтобы всё\nработало без сбоев.</string>
     <string name="phone_call">Телефонный звонок</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Предоставьте разрешение на звонки для идентификации звонящих и улучшения опыта общения.</string>
     <string name="notification">Уведомления</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">Включите напоминания, чтобы получать своевременные оповещения и никогда не пропускать важные заметки.</string>
 

@@ -5,7 +5,6 @@ package com.notebook.notes.checklist.flow
  */
 enum class PermissionType {
     NOTIFICATION,
-    CALL_STATE,
     OVERLAY;
 
     companion object {

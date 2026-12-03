@@ -213,7 +213,6 @@ public class ADSAppManage extends Application  implements Configuration.Provider
                 NumStarted++;
                 String className = activity.getClass().getSimpleName();
                 if (className.equals("LanguageActivity") ||
-                        className.equals("CallEndActivity") ||
                         className.equals("SplashActivity") ||
                         className.equals("AlarmReminderActivity") ||
                         className.equals("MainReminderActivity") ||

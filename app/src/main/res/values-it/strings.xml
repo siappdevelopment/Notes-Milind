@@ -5,8 +5,6 @@
         <string name="welcome_to_notes">Benvenuto in Note</string>
         <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">Cattura le tue idee, attività e momenti importanti in un unico posto.</string>
         <string name="allow">Consenti</string>
-        <string name="call_permission">Autorizzazione chiamate</string>
-        <string name="allow_call_permission_dec">Consenti l\'autorizzazione alle chiamate in modo che l\'app possa aiutarti ad accedere e gestire rapidamente le note durante le chiamate telefoniche.</string>
         <string name="overlay_permission">Autorizzazione overlay</string>
         <string name="allow_overlay_permission_dec">Consenti l\'autorizzazione overlay per mostrare note e azioni rapide sopra altre app per un\'esperienza senza interruzioni.</string>
         <string name="search_notes">Cerca note…</string>
@@ -542,7 +540,6 @@
         <string name="required_permission">Autorizzazione richiesta</string>
         <string name="grant_permission_to_make_sure_everything_nworks_smoothly">Concedi l\'autorizzazione per assicurarti che tutto\nfunzioni senza problemi.</string>
         <string name="phone_call">Chiamata telefonica</string>
-        <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">Concedi l\'autorizzazione alle chiamate per identificare i chiamanti e migliorare l\'esperienza.</string>
         <string name="notification">Notifiche</string>
         <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">Abilita i promemoria per ricevere avvisi tempestivi e non perdere mai note importanti.</string>
 

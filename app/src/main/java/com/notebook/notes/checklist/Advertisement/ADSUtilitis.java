@@ -60,7 +60,6 @@ public class ADSUtilitis {
             Bundle bundle = new Bundle();
             bundle.putBoolean(screenName, true);
             FirebaseAnalytics.getInstance(context).logEvent(screenName, bundle);
-            ADSMainClass.setCallEndShow1(true);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

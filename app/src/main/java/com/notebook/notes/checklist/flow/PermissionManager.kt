@@ -3,7 +3,6 @@ package com.notebook.notes.checklist.flow
 import android.app.Activity
 import android.util.Log
 import com.notebook.notes.checklist.helper.PermissionHelper
-import com.notebook.notes.checklist.ui.activity.CallPermissionActivity
 import com.notebook.notes.checklist.ui.activity.HomeActivity
 import com.notebook.notes.checklist.ui.activity.OverLayPermissionActivity
 import com.notebook.notes.checklist.ui.activity.PermissionFlowActivity
@@ -34,12 +33,6 @@ class PermissionManager @Inject constructor(
         when (mode) {
             SplashPermissionMode.NONE -> Unit
             SplashPermissionMode.NOTIFICATION -> addNotification(permissions)
-            SplashPermissionMode.CALL_STATE ->
-                permissions.add(Manifest.permission.READ_PHONE_STATE)
-            SplashPermissionMode.BOTH -> {
-                addNotification(permissions)
-                permissions.add(Manifest.permission.READ_PHONE_STATE)
-            }
         }
         return permissions
     }
@@ -77,11 +70,6 @@ class PermissionManager @Inject constructor(
         }
 
         when (next) {
-            PermissionType.CALL_STATE -> {
-                navigationCoordinator.openCallPermission(from)
-                finishAfterLaunch(from)
-            }
-
             PermissionType.OVERLAY -> {
                 navigationCoordinator.openOverlayPermission(from)
                 finishAfterLaunch(from)
@@ -105,10 +93,6 @@ class PermissionManager @Inject constructor(
             permissionHelper.checkNotificationPermission(activity) ==
                 PermissionHelper.PermissionStatus.GRANTED
 
-        PermissionType.CALL_STATE ->
-            permissionHelper.checkPhoneStatePermission(activity) ==
-                PermissionHelper.PermissionStatus.GRANTED
-
         PermissionType.OVERLAY -> permissionHelper.isOverlayPermissionGranted()
     }
 
@@ -126,7 +110,6 @@ class PermissionManager @Inject constructor(
         when (from) {
             is HomeActivity -> Unit
             is PermissionFlowActivity,
-            is CallPermissionActivity,
             is OverLayPermissionActivity -> from.finish()
             else -> from.finish()
         }

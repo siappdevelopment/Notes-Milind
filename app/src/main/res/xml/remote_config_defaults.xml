@@ -4,7 +4,7 @@
 
   Keys (must match RemoteConfigManager):
     screen_flow                  – JSON array of FlowStep names (order = navigation order)
-    splash_permission_mode       – NONE | NOTIFICATION | CALL_STATE | BOTH
+    splash_permission_mode       – NONE | NOTIFICATION
     permission_screen_permissions – JSON array of PermissionType names (request order)
     onboarding_count             – 0–3 onboarding pages to show (0 = skip onboarding)
     show_paywall_after_onboarding – true = insert PREMIUM before HOME for non-premium users (once)
@@ -15,7 +15,7 @@
     LANGUAGE, ONBOARDING, PERMISSION, HOME, UPDATE, RATE_US, PREMIUM
 
   PermissionType values:
-    NOTIFICATION, CALL_STATE, OVERLAY
+    NOTIFICATION, OVERLAY
 
   Splash is always first and is NOT listed in screen_flow.
 -->
@@ -35,24 +35,22 @@
       Permissions requested on Splash before the first screen_flow step.
       NONE         – no splash permission prompts
       NOTIFICATION – POST_NOTIFICATIONS only
-      CALL_STATE   – READ_PHONE_STATE only
-      BOTH         – POST_NOTIFICATIONS then READ_PHONE_STATE
       Allow and deny both continue the flow.
     -->
     <entry>
         <key>splash_permission_mode</key>
-        <value>BOTH</value>
+        <value>NOTIFICATION</value>
     </entry>
 
     <!--
       Permissions requested on the PERMISSION step (Call / Overlay UIs — no Welcome).
       Order is exact; already-granted entries are skipped.
       Single screen example: ["OVERLAY"]
-      Example: ["CALL_STATE","OVERLAY"]
+      Example: ["NOTIFICATION","OVERLAY"]
     -->
     <entry>
         <key>permission_screen_permissions</key>
-        <value>["CALL_STATE","NOTIFICATION","OVERLAY"]</value>
+        <value>["NOTIFICATION","OVERLAY"]</value>
     </entry>
 
     <!--

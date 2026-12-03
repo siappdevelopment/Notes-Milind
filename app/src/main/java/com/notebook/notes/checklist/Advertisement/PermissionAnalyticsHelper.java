@@ -206,7 +206,6 @@ public final class PermissionAnalyticsHelper {
         return className.equals("SplashActivity")
 //                || className.equals("FullMActivity")
                 || className.equals("CommingActivity")
-                || className.equals("CallEndActivity")
                 || className.equals("OverlayPermissionActivity");
     }
 
@@ -252,7 +251,6 @@ public final class PermissionAnalyticsHelper {
 
     private static String buildCombinationEventName(Context context) {
         return "notification_" + notificationLabel(context)
-                + "_call_" + callLabel(context)
                 + "_overlay_" + overlayLabel(context);
     }
 
@@ -261,10 +259,6 @@ public final class PermissionAnalyticsHelper {
             return "allow";
         }
         return isNotificationGranted(context) ? "allow" : "deny";
-    }
-
-    private static String callLabel(Context context) {
-        return isCallStateGranted(context) ? "allow" : "deny";
     }
 
     private static String overlayLabel(Context context) {
@@ -287,12 +281,6 @@ public final class PermissionAnalyticsHelper {
         }
         return ContextCompat.checkSelfPermission(
                 context, android.Manifest.permission.POST_NOTIFICATIONS
-        ) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private static boolean isCallStateGranted(Context context) {
-        return ContextCompat.checkSelfPermission(
-                context, android.Manifest.permission.READ_PHONE_STATE
         ) == PackageManager.PERMISSION_GRANTED;
     }
 

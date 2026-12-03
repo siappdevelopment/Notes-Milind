@@ -29,10 +29,9 @@ data class FlowConfig(
                 FlowStep.HOME
             ),
             // Keep in sync with res/xml/remote_config_defaults.xml when XML cannot be read.
-            splashPermissionMode = SplashPermissionMode.BOTH,
+            splashPermissionMode = SplashPermissionMode.NOTIFICATION,
             // Match previous Welcome → Call (phone + notification) → Overlay chain.
             permissionScreenPermissions = listOf(
-                PermissionType.CALL_STATE,
                 PermissionType.NOTIFICATION,
                 PermissionType.OVERLAY
             ),

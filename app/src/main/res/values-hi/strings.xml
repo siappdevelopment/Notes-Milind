@@ -4,8 +4,6 @@
     <string name="welcome_to_notes">नोट्स में आपका स्वागत है</string>
     <string name="capture_your_ideas_tasks_and_important_moments_in_one_place">अपने विचारों, कार्यों और महत्वपूर्ण पलों को एक जगह कैप्चर करें।</string>
     <string name="allow">अनुमति दें</string>
-    <string name="call_permission">कॉल अनुमति</string>
-    <string name="allow_call_permission_dec">कॉल अनुमति दें ताकि ऐप फोन कॉल के दौरान नोट्स तक जल्दी पहुँचने और प्रबंधित करने में आपकी मदद कर सके।</string>
     <string name="overlay_permission">ओवरले अनुमति</string>
     <string name="allow_overlay_permission_dec">अन्य ऐप्स के ऊपर नोट्स और त्वरित क्रियाएँ दिखाने के लिए ओवरले अनुमति दें, जिससे सहज अनुभव मिले।</string>
 
@@ -543,7 +541,6 @@
     <string name="required_permission">आवश्यक अनुमति</string>
     <string name="grant_permission_to_make_sure_everything_nworks_smoothly">सब कुछ सुचारू रूप से काम करता है यह सुनिश्चित करने के लिए अनुमति दें</string>
     <string name="phone_call">फोन कॉल</string>
-    <string name="grant_call_permission_to_identity_callers_and_improve_calling_experience">कॉल करने वालों की पहचान करने और कॉलिंग अनुभव को बेहतर बनाने के लिए कॉल अनुमति दें</string>
     <string name="notification">सूचना</string>
     <string name="enable_reminders_to_get_timely_alerts_and_never_miss_important_notes">समय पर सूचनाएँ प्राप्त करने और महत्वपूर्ण नोट्स कभी न चूकने के लिए रिमाइंडर सक्षम करें</string>
 
