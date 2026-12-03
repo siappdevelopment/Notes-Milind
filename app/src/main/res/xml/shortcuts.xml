@@ -9,12 +9,12 @@
         android:shortcutShortLabel="@string/shortcut_new_note">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.notebook.notes.checklist.ui.activity.HomeActivity"
-            android:targetPackage="com.notebook.notes.checklist" />
-        <intent
-            android:action="android.intent.action.VIEW"
             android:targetClass="com.notebook.notes.checklist.ui.activity.CreateNotesActivity"
-            android:targetPackage="com.notebook.notes.checklist" />
+            android:targetPackage="com.notebook.notes.checklist">
+            <extra
+                android:name="from_shortcut"
+                android:value="ACTION_NEW_NOTE" />
+        </intent>
     </shortcut>
 
     <shortcut

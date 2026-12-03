@@ -126,11 +126,18 @@ open class BActivity : AppCompatActivity() {
      * fetches once, consent runs, then a countdown waits for the fetch (or the hard cap) before
      * [checkRemoteConfigResult] loads [AdRemoteConfig] and preloads ads.
      */
+    private var splashT0 = 0L
+    private fun splashLog(step: String) =
+        Log.d("SplashTiming", "+${android.os.SystemClock.elapsedRealtime() - splashT0}ms  $step")
+
     private fun showing_to_all_data() {
+        splashT0 = android.os.SystemClock.elapsedRealtime()
+        splashLog("remote config init")
         RemoteConfigUtils.init(
             this,
             object : RemoteConfigUtils.Listener {
                 override fun loadSuccess() {
+                    splashLog("remote config fetch done")
                     getConfigSuccess = true
                 }
             },
@@ -158,6 +165,7 @@ open class BActivity : AppCompatActivity() {
 
     private fun checkRemoteConfigResult() {
         if (!remoteConfigHandled.compareAndSet(false, true) || isFinishing || isDestroyed) return
+        splashLog("checkRemoteConfigResult (config applied, ads preload starts)")
         val adsJson = RemoteConfigUtils.getAdRemoteConfig()
         AdRemoteConfig.initialize(this, adsJson)
         CallEndConfigApplier.apply(this, adsJson)
@@ -250,6 +258,7 @@ open class BActivity : AppCompatActivity() {
 
         ADSConsentManager.gatherConsent(this, showFormOnSplash) { formShown ->
             if (isFinishing || isDestroyed) return@gatherConsent
+            splashLog("consent done (formShown=$formShown)")
 
             if (showFormOnSplash) {
                 if (formShown) {
@@ -279,6 +288,18 @@ open class BActivity : AppCompatActivity() {
             action()
             return
         }
+        // The restore is a network call that can stall for many seconds; never hold the splash longer
+        // than PREMIUM_WAIT_CAP_MS. The restore keeps running and still applies ads-free when it lands.
+        val proceeded = AtomicBoolean(false)
+        val proceedOnce = {
+            if (proceeded.compareAndSet(false, true)) action()
+        }
+        window.decorView.postDelayed({
+            if (!isFinishing && !isDestroyed && !proceeded.get()) {
+                splashLog("premium restore TIMEOUT (${PREMIUM_WAIT_CAP_MS}ms) -> continuing splash")
+                proceedOnce()
+            }
+        }, PREMIUM_WAIT_CAP_MS)
         lifecycleScope.launch {
             val manager = premiumManager()
             // Wait for Application configure + CustomerInfo fetch readiness.
@@ -290,13 +311,14 @@ open class BActivity : AppCompatActivity() {
             if (isFinishing || isDestroyed) return@launch
 
             ADSMainClass.applyAdsFree()
+            splashLog("premium restore done")
             Log.d(
                 "Milind",
                 "Splash restore gate: premium=$isPremium " +
                     "restoreChecked=${manager.isPurchaseRestoreChecked()} " +
                     "adsFree=${ADSMainClass.getAds_Free()}",
             )
-            action()
+            proceedOnce()
         }
     }
 
@@ -305,6 +327,7 @@ open class BActivity : AppCompatActivity() {
             ADSAppManage.initializeMobileAdsIfNeeded(applicationContext) {
                 runOnUiThread {
                     if (!isFinishing && !isDestroyed) {
+                        splashLog("MobileAds init done")
                         action()
                     }
                 }
@@ -312,10 +335,15 @@ open class BActivity : AppCompatActivity() {
         } else {
             runOnUiThread {
                 if (!isFinishing && !isDestroyed) {
+                    splashLog("ads init skipped (no consent / ads-free)")
                     action()
                 }
             }
         }
+    }
+
+    private companion object {
+        const val PREMIUM_WAIT_CAP_MS = 4000L
     }
 
     private fun app_next_screen_showing() {

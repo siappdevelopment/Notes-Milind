@@ -1,6 +1,7 @@
 package com.notebook.notes.checklist.ui.activity
 
 import android.content.Intent
+import com.notebook.notes.checklist.ads.AppConstants
 import android.Manifest
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
@@ -1196,6 +1197,15 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
         }
 
         header.btnCategorySelector.setOnClickListener { showCategorySelectionDialog() }
+    }
+
+    /** Opened from a launcher shortcut without Home underneath: go to Home when the note closes. */
+    override fun finish() {
+        if (isTaskRoot && intent.hasExtra(AppConstants.FROM_SHORTCUT)) {
+            intent.removeExtra(AppConstants.FROM_SHORTCUT)
+            startActivity(Intent(this, HomeActivity::class.java))
+        }
+        super.finish()
     }
 
     private fun addNoteToHome() {

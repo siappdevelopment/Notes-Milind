@@ -41,10 +41,17 @@ class ShortcutRouterActivity : ComponentActivity() {
                     }
                 }
             }
-            TaskStackBuilder.create(this@ShortcutRouterActivity)
-                .addNextIntent(Intent(this@ShortcutRouterActivity, HomeActivity::class.java))
-                .addNextIntent(target)
-                .startActivities()
+            if (note != null && note.isLocked) {
+                // Rare path: unlock screen needs Home underneath.
+                TaskStackBuilder.create(this@ShortcutRouterActivity)
+                    .addNextIntent(Intent(this@ShortcutRouterActivity, HomeActivity::class.java))
+                    .addNextIntent(target)
+                    .startActivities()
+            } else {
+                // Fast path: open only the note. Home is started when the note closes
+                // (see CreateNotesActivity.finish), so Home's heavy onCreate doesn't delay opening.
+                startActivity(target.putExtra(AppConstants.FROM_SHORTCUT, action))
+            }
             finish()
         }
     }

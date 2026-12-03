@@ -26,6 +26,10 @@ object RemoteConfigUtils {
     private const val AD_REMOTE_CONFIG = "ad_remote_config"
     private const val FORCE_UPDATE_CONFIG = "force_update_config"
 
+    /** Per-version ads key, e.g. versionName "1.6" -> "ad_remote_config_1_6". */
+    private val AD_REMOTE_CONFIG_VERSIONED_KEY =
+        "${AD_REMOTE_CONFIG}_${BuildConfig.VERSION_NAME.replace('.', '_')}"
+
     private const val ON_ENABLE_UNINSTALL_WIDGET = "on_enable_uninstall_widget"
 
     private val mapConditionForAd: HashMap<String, Any> = hashMapOf(
@@ -131,19 +135,20 @@ object RemoteConfigUtils {
 
     fun getAdRemoteConfig(): String {
         val defaultValue = loadDefaultAdRemoteConfig()
-        if (BuildConfig.DEBUG) {
-            // Debug builds always use the bundled ad_config_debug.json, never the Firebase value.
-            Log.d(TAG, "$AD_REMOTE_CONFIG: debug build, using bundled debug asset (${defaultValue.length} chars)")
-            return defaultValue
-        }
         if (!completed) {
             Log.d(TAG, "$AD_REMOTE_CONFIG: fetch not completed, using bundled asset (${defaultValue.length} chars)")
             return defaultValue
         } else {
-            val configValue = remoteConfig.getString(AD_REMOTE_CONFIG)
+            // 1) ad_remote_config_<version>  2) ad_remote_config  3) bundled asset
+            val versioned = remoteConfig.getString(AD_REMOTE_CONFIG_VERSIONED_KEY)
+            val configValue = versioned.ifBlank { remoteConfig.getString(AD_REMOTE_CONFIG) }
             val result = configValue.ifBlank { defaultValue }
-            val origin = if (configValue.isBlank()) "bundled asset (Firebase value blank)" else "Firebase"
-            Log.d(TAG, "$AD_REMOTE_CONFIG: using $origin (${result.length} chars)")
+            val origin = when {
+                versioned.isNotBlank() -> "Firebase $AD_REMOTE_CONFIG_VERSIONED_KEY"
+                configValue.isNotBlank() -> "Firebase $AD_REMOTE_CONFIG"
+                else -> "bundled asset (Firebase value blank)"
+            }
+            Log.d(TAG, "AD CONFIG USED -> $origin (${result.length} chars), build=${if (BuildConfig.DEBUG) "debug" else "release"}")
             return result
         }
     }
