@@ -5,7 +5,7 @@
     <shortcut
         android:shortcutId="shortcut_new_note"
         android:enabled="true"
-        android:icon="@drawable/ic_add_to_home"
+        android:icon="@drawable/ic_shortcut_new_note"
         android:shortcutShortLabel="@string/shortcut_new_note">
         <intent
             android:action="android.intent.action.VIEW"
@@ -20,7 +20,7 @@
     <shortcut
         android:shortcutId="shortcut_recent_note"
         android:enabled="true"
-        android:icon="@drawable/ic_add_to_home"
+        android:icon="@drawable/ic_shortcut_recent_note"
         android:shortcutShortLabel="@string/shortcut_recent_note">
         <intent
             android:action="android.intent.action.VIEW"
@@ -35,7 +35,7 @@
     <shortcut
         android:shortcutId="shortcut_checklist"
         android:enabled="true"
-        android:icon="@drawable/ic_add_to_home"
+        android:icon="@drawable/ic_shortcut_checklist"
         android:shortcutShortLabel="@string/shortcut_checklist">
         <intent
             android:action="android.intent.action.VIEW"

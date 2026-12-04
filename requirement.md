@@ -25,3 +25,25 @@ Control how many times per day the app open ad (`open_resume`) shows, from Remot
 
 ## Open questions
 - None.
+
+---
+
+# Paid vs normal user Remote Config (`paid_user` / `normal_user`)
+
+## Goal
+Pick the ads config block by how the user installed the app (Play install referrer), so campaign users and organic users can get different ad settings from one Remote Config key.
+
+## Requirements
+1. One RC key (`ad_remote_config_<version>`). Root keys stay as today (shared base). Optional top-level objects `paid_user` and `normal_user` hold overrides.
+2. The block of the user's type is merged over the root (block keys win, per top-level key; the other block is dropped). A missing block = root only (today's behaviour).
+3. PAID = install referrer has `gclid`, or `utm_source` is `apps.facebook.com`, `apps.instagram.com` or `marketing`. Everything else (organic, empty, timeout) = NORMAL. Referrer parsed as `key=value&key=value` (the two Alarm Clock quirks are not copied).
+4. Referrer is read once with `InstallReferrerClient`, saved on the device, max wait 2s on splash (in parallel with the RC fetch). Slow or missing = NORMAL.
+5. Works for every key, so each block can carry its own `ads_by_day`, `inter_interval_by_day`, `app_open_count`.
+6. Bundled assets are unchanged (no blocks = base only).
+
+## Out of scope
+- Subscription (`AppPurchase.isPurchased`) stays separate: premium users still see no ads.
+- Debug force script for paid/normal.
+
+## Assumptions (user answered "ha" to either/or)
+- "Paid" = ads-campaign install. Single RC key with blocks.

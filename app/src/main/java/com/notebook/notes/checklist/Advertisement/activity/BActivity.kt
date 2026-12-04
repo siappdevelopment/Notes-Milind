@@ -33,7 +33,10 @@ import com.notebook.notes.checklist.ads.AppOpenDailyLimit
 import com.notebook.notes.checklist.ads.AdRemoteConfig
 import com.notebook.notes.checklist.ads.AppConstants
 import com.notebook.notes.checklist.ads.AppLinksConfigApplier
+import com.notebook.notes.checklist.ads.ReferrerStore
 import com.notebook.notes.checklist.ads.RemoteConfigUtils
+import com.notebook.notes.checklist.ads.UserType
+import com.notebook.notes.checklist.ads.UserTypeConfig
 import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicBoolean
 import com.notebook.notes.checklist.flow.RemoteConfigEntryPoint
@@ -133,17 +136,25 @@ open class BActivity : AppCompatActivity() {
 
     private fun showing_to_all_data() {
         splashT0 = android.os.SystemClock.elapsedRealtime()
-        splashLog("remote config init")
-        RemoteConfigUtils.init(
-            this,
-            object : RemoteConfigUtils.Listener {
-                override fun loadSuccess() {
-                    splashLog("remote config fetch done")
-                    getConfigSuccess = true
-                }
-            },
-            flowRemoteConfigManager().buildMergedDefaultsMap()
-        )
+        // 1) Install referrer first (max 2s; instant when already saved) -> user type is known.
+        // 2) Only then fetch Remote Config, so the paid_user / normal_user block is picked from a known type.
+        // Consent runs meanwhile; the countdown below waits for the fetch.
+        splashLog("install referrer check")
+        ReferrerStore(this).resolve {
+            val (type, reason) = UserTypeConfig.detect(ReferrerStore(this).value)
+            Log.d("UserType", "referrer checked first -> $type ($reason); now fetching remote config")
+            splashLog("referrer done ($type), remote config init")
+            RemoteConfigUtils.init(
+                this,
+                object : RemoteConfigUtils.Listener {
+                    override fun loadSuccess() {
+                        splashLog("remote config fetch done")
+                        getConfigSuccess = true
+                    }
+                },
+                flowRemoteConfigManager().buildMergedDefaultsMap()
+            )
+        }
         continueAfterConsent { loadingRemoteConfig() }
     }
 
@@ -167,7 +178,15 @@ open class BActivity : AppCompatActivity() {
     private fun checkRemoteConfigResult() {
         if (!remoteConfigHandled.compareAndSet(false, true) || isFinishing || isDestroyed) return
         splashLog("checkRemoteConfigResult (config applied, ads preload starts)")
-        val adsJson = RemoteConfigUtils.getAdRemoteConfig()
+        val referrer = ReferrerStore(this).value
+        val (userType, reason) = UserTypeConfig.detect(referrer)
+        val rawJson = RemoteConfigUtils.getAdRemoteConfig()
+        val adsJson = UserTypeConfig.resolve(rawJson, userType)
+        val blockFound = try {
+            JSONObject(rawJson).has(if (userType == UserType.PAID) UserTypeConfig.KEY_PAID else UserTypeConfig.KEY_NORMAL)
+        } catch (e: Exception) { false }
+        Log.d("UserType", "referrer='$referrer' -> $userType ($reason), block in JSON=$blockFound")
+        splashLog("user type=$userType")
         AdRemoteConfig.initialize(this, adsJson)
         AdDayFilter.applyInterInterval(this, AdRemoteConfig.getInstance().interIntervalByDay)
         AppLinksConfigApplier.apply(this, adsJson)

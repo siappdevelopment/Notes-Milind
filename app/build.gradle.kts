@@ -75,7 +75,9 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.material)
     implementation(libs.review.ktx)
+    implementation("com.android.installreferrer:installreferrer:2.2")
     testImplementation(libs.junit)
+    testImplementation("org.json:json:20231013")
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     // dagger hilt
