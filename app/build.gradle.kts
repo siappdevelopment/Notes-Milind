@@ -144,6 +144,7 @@ dependencies {
     implementation("com.squareup.moshi:moshi-adapters:$moshi_version")
 
     implementation("com.jakewharton.timber:timber:5.0.1")
-
+    implementation(libs.unity.ads)
     implementation("androidx.multidex:multidex:2.0.1")
+
 }

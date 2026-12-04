@@ -1,26 +1,27 @@
-# Day-wise inter ad interval
+# Daily app open ad limit (`app_open_count`)
 
 ## Goal
-Control the gap between inter ads day-wise from Remote Config.
+Control how many times per day the app open ad (`open_resume`) shows, from Remote Config.
 
 ## Requirements
-1. Ads JSON gets a top-level `"inter_interval_by_day": { "1": 300, "2": 240, "3": 180, "default": 120 }` (values in seconds).
-2. Day = days since install (install day = 1, midnight rollover), same as `ads_by_day`.
-3. Today's day entry is used, else `default`.
-4. One shared timer for all inter ads; it starts when any inter is shown.
-5. An inter shows only when the timer has elapsed. The `clickCount` logic (inter_bottom_nav, inter_screen_open) is removed, also from the JSON.
-6. Cold start resets the timer (first inter shows immediately).
-7. `default` is always present in the JSON.
-8. Bundled assets get `inter_interval_by_day` too.
+1. Ads JSON gets a top-level `"app_open_count": 3` (one value for every day).
+2. An "app open" = app comes from background to foreground. Cold start / splash is NOT counted and shows no app open ad (as today).
+3. At most `app_open_count` ads per local calendar day, at least 24h / `app_open_count` apart (3 -> 8h). An open inside the gap shows nothing.
+4. Only an allowed open (the ad may show) counts; skipped opens do not use up the day's count.
+5. The count is saved on the device (survives app kill) and resets when the calendar day changes (midnight).
+6. Key missing: no limit (today's behaviour). `0`: app open ad off.
+7. The ad's own `isEnable`, `ads_enabled` and `ads_by_day` still apply. When those turn the ad off, the count does not go up.
+8. Bundled assets get `app_open_count`.
 
 ## Edge cases
-- Key missing, or no entry for today and no `default`: current default 0 (every time).
-- Bad value (negative, non-number): skipped, treated as 0.
-- `ads_enabled: false` or the unit's own `isEnable: false`: inter never shows.
+- Bad value (negative, non-number): no limit.
+- Clock set back within the same stored day: count is not reset; only a different calendar date resets it.
+- Premium users: no ad, no count.
 
 ## Out of scope
-- Splash inter and welcome inter are not subject to the interval.
-- Native and banner ads.
+- Cold start / splash app open.
+- Day-wise count (`app_open_count_by_day`).
+- Inter, native, banner ads.
 
 ## Open questions
 - None.

@@ -64,3 +64,49 @@ class AdDayFilterIntervalTest {
 
     @Test fun negativeIsZero() = assertEquals(0, AdDayFilter.intervalSeconds(mapOf("1" to -5), 1))
 }
+
+class AppOpenDailyLimitTest {
+    private val h = 60L * 60 * 1000
+    private val d = "2026-01-01"
+    private val empty = AppOpenDailyLimit.State(null, 0, 0L)
+
+    @Test fun firstOpenShows() {
+        assertEquals(true, AppOpenDailyLimit.evaluate(empty, d, 1000L, 3).second)
+    }
+
+    @Test fun insideEightHourGapSkipsAndDoesNotCount() {
+        val (s1, _) = AppOpenDailyLimit.evaluate(empty, d, 1000L, 3)
+        val (s2, allow) = AppOpenDailyLimit.evaluate(s1, d, 1000L + 2 * h, 3)
+        assertEquals(false, allow)
+        assertEquals(1, s2.count)
+    }
+
+    @Test fun afterGapShowsAgainUpToLimit() {
+        var s = empty
+        val shown = (0..4).map { i ->
+            val (n, a) = AppOpenDailyLimit.evaluate(s, d, 1000L + i * 9 * h, 3)
+            s = n; a
+        }
+        assertEquals(listOf(true, true, true, false, false), shown)
+    }
+
+    @Test fun newDayResetsCount() {
+        val old = AppOpenDailyLimit.State("2025-12-31", 3, 1000L)
+        val (s, allow) = AppOpenDailyLimit.evaluate(old, d, 1000L + h, 3)
+        assertEquals(true, allow)
+        assertEquals(1, s.count)
+    }
+
+    @Test fun nullLimitAlwaysAllows() {
+        assertEquals(true, AppOpenDailyLimit.evaluate(AppOpenDailyLimit.State(d, 99, 5L), d, 6L, null).second)
+    }
+
+    @Test fun zeroLimitNeverAllows() {
+        assertEquals(false, AppOpenDailyLimit.evaluate(empty, d, 1000L, 0).second)
+    }
+
+    @Test fun clockSetBackDoesNotBlock() {
+        val s = AppOpenDailyLimit.State(d, 1, 10 * h)
+        assertEquals(true, AppOpenDailyLimit.evaluate(s, d, 5 * h, 3).second)
+    }
+}

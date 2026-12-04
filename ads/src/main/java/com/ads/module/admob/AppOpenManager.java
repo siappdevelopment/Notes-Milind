@@ -207,6 +207,17 @@ public class AppOpenManager implements Application.ActivityLifecycleCallbacks, L
         disabledAppOpenList.remove(activityClass);
     }
 
+    /** Decides, per background-to-foreground open, whether the resume ad may show (also lets the app count opens). */
+    public interface ResumeGate {
+        boolean allowShow();
+    }
+
+    private ResumeGate resumeGate;
+
+    public void setResumeGate(ResumeGate gate) {
+        this.resumeGate = gate;
+    }
+
     public void disableAppResume() {
         isAppResumeEnabled = false;
     }
@@ -1518,6 +1529,11 @@ public class AppOpenManager implements Application.ActivityLifecycleCallbacks, L
             }
             Log.d(TAG, "onStart: load and show splash ads");
             loadAndShowSplashAds(adId);
+            return;
+        }
+
+        if (resumeGate != null && !resumeGate.allowShow()) {
+            Log.d(TAG, "onStart: resume ad blocked by gate");
             return;
         }
 

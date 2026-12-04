@@ -29,6 +29,7 @@ import com.ads.module.funtion.AdCallback
 import com.notebook.notes.checklist.ads.inter_splash_uninstall
 import com.notebook.notes.checklist.ads.open_resume
 import com.notebook.notes.checklist.ads.AdDayFilter
+import com.notebook.notes.checklist.ads.AppOpenDailyLimit
 import com.notebook.notes.checklist.ads.AdRemoteConfig
 import com.notebook.notes.checklist.ads.AppConstants
 import com.notebook.notes.checklist.ads.AppLinksConfigApplier
@@ -226,6 +227,12 @@ open class BActivity : AppCompatActivity() {
         // The SDK still fetches on every activity resume whatever the switch says, so a disabled unit
         // gets a blank id: no request is made without consent / when the unit is off.
         manager.setAppResumeAdId(if (enabled) config.id else "")
+        // Daily cap `app_open_count`: only reached on a real background->foreground open (cold start/splash are excluded).
+        val appContext = applicationContext
+        manager.setResumeGate {
+            AppPurchase.getInstance().isPurchased(appContext) ||
+                AppOpenDailyLimit.tryConsume(appContext, AdRemoteConfig.getInstance().appOpenCount)
+        }
         if (enabled) manager.enableAppResume() else manager.disableAppResume()
         Log.d("OpenResume", "enabled=$enabled isEnable=${config.isEnable} id=${config.id}")
     }

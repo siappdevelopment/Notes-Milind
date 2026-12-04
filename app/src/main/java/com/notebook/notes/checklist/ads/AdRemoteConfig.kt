@@ -14,7 +14,9 @@ data class AdRemoteConfig(
     /** Parsed `ads_by_day` whitelist (day -> allowed ad keys); already applied to [ads]. */
     val adsByDay: Map<String, List<String>> = emptyMap(),
     /** Parsed `inter_interval_by_day` (day -> seconds between inter ads). */
-    val interIntervalByDay: Map<String, Int> = emptyMap()
+    val interIntervalByDay: Map<String, Int> = emptyMap(),
+    /** `app_open_count`: max app open (resume) ads per day; null = no limit, 0 = off. */
+    val appOpenCount: Int? = null
 ) {
     companion object {
         const val KEY_ADS_ENABLED = "ads_enabled"

@@ -10,6 +10,8 @@ import timber.log.Timber
 import java.lang.reflect.Type
 import java.util.Locale
 
+private const val KEY_APP_OPEN_COUNT = "app_open_count"
+
 class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
     override fun create(type: Type, annotations: MutableSet<out Annotation>, moshi: Moshi): JsonAdapter<*>? {
         if (Types.getRawType(type) != AdRemoteConfig::class.java) {
@@ -33,6 +35,7 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                 var adsEnabled = true
                 var adsByDay: Map<String, List<String>> = emptyMap()
                 var interIntervalByDay: Map<String, Int> = emptyMap()
+                var appOpenCount: Int? = null
                 reader.beginObject()
                 while (reader.hasNext()) {
                     val key = reader.nextName()
@@ -40,6 +43,14 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                     // values; only objects are ad units, so skip the rest instead of failing the parse.
                     if (key == AdDayFilter.KEY_ADS_BY_DAY) {
                         adsByDay = readAdsByDay(reader)
+                    } else if (key == KEY_APP_OPEN_COUNT) {
+                        // Only a non-negative number counts; anything else means "no limit".
+                        appOpenCount = if (reader.peek() == JsonReader.Token.NUMBER) {
+                            reader.nextDouble().toInt().takeIf { it >= 0 }
+                        } else {
+                            reader.skipValue()
+                            null
+                        }
                     } else if (key == AdDayFilter.KEY_INTER_INTERVAL_BY_DAY) {
                         interIntervalByDay = readIntervalByDay(reader)
                     } else if (reader.peek() == JsonReader.Token.BEGIN_OBJECT) {
@@ -63,7 +74,8 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                     ads = units,
                     adsEnabled = adsEnabled,
                     adsByDay = adsByDay,
-                    interIntervalByDay = interIntervalByDay
+                    interIntervalByDay = interIntervalByDay,
+                    appOpenCount = appOpenCount
                 )
             }
 
