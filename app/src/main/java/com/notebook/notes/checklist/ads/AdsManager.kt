@@ -416,13 +416,21 @@ object AdsManager {
     }
 
     private fun forceShowInterOnboarding(context: Context, interstitial: ApInterstitialAd, onAction: () -> Unit) {
-        NotesAd.getInstance()
-            .forceShowInterstitial(context, interstitial, object : AdCallback() {
-                override fun onNextAction() {
-                    super.onNextAction()
-                    onAction()
-                }
-            }, true)
+        // Onboarding inter ignores the day-wise gap: lift it for this one call only.
+        val adConfig = NotesAd.getInstance().adConfig
+        val gap = adConfig.intervalInterstitialAd
+        adConfig.intervalInterstitialAd = 0
+        try {
+            NotesAd.getInstance()
+                .forceShowInterstitial(context, interstitial, object : AdCallback() {
+                    override fun onNextAction() {
+                        super.onNextAction()
+                        onAction()
+                    }
+                }, true)
+        } finally {
+            adConfig.intervalInterstitialAd = gap
+        }
     }
 
     private var interHome: ApInterstitialAd? = null
