@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.fragment
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -142,6 +143,7 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
 
     private val requestNotificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            AppEvents.log(requireContext(), if (granted) "post_notification_granted" else "post_notifications_cancelled")
             if (granted) {
                 requestExactAlarmPermissionOrOpenReminder()
             } else {
@@ -172,6 +174,7 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) AppEvents.log(requireContext(), "home_tab_view")
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         setupCategoryFilter()

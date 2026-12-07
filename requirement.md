@@ -1,49 +1,24 @@
-# Daily app open ad limit (`app_open_count`)
+# Requirement: Separate inter ads for click / open / back
 
 ## Goal
-Control how many times per day the app open ad (`open_resume`) shows, from Remote Config.
+Split inter ads into 3 types: click, open, back. Each has its own on/off switch, its own day-wise interval and its own last-shown timer.
 
 ## Requirements
-1. Ads JSON gets a top-level `"app_open_count": 3` (one value for every day).
-2. An "app open" = app comes from background to foreground. Cold start / splash is NOT counted and shows no app open ad (as today).
-3. At most `app_open_count` ads per local calendar day, at least 24h / `app_open_count` apart (3 -> 8h). An open inside the gap shows nothing.
-4. Only an allowed open (the ad may show) counts; skipped opens do not use up the day's count.
-5. The count is saved on the device (survives app kill) and resets when the calendar day changes (midnight).
-6. Key missing: no limit (today's behaviour). `0`: app open ad off.
-7. The ad's own `isEnable`, `ads_enabled` and `ads_by_day` still apply. When those turn the ad off, the count does not go up.
-8. Bundled assets get `app_open_count`.
+1. Remote Config booleans: `inter_click_enabled`, `inter_open_enabled`, `inter_back_enabled`.
+2. Remote Config interval maps (format `"1": 300, ..., "default": 120`): `inter_interval_by_day` (click), `inter_open_interval_by_day` (open), `inter_back_interval_by_day` (back).
+3. Each type keeps its own last-shown timer; showing one type does not reset the others.
+4. Back inter: system back button and toolbar back arrow, in all screens.
+5. Switch false => that type never shows; others unaffected.
+6. Keys exist in every paid/normal block (no fallback logic needed, but missing key must not crash: switch default true, interval default 120s).
+7. Add the new keys to `ad_config.json` and `ad_config_debug.json`.
 
 ## Edge cases
-- Bad value (negative, non-number): no limit.
-- Clock set back within the same stored day: count is not reset; only a different calendar date resets it.
-- Premium users: no ad, no count.
+- Missing/empty key must not crash.
+- Back pressed and inter not ready: normal back, user is not blocked.
+- No double back / crash after back inter closes.
 
 ## Out of scope
-- Cold start / splash app open.
-- Day-wise count (`app_open_count_by_day`).
-- Inter, native, banner ads.
+Native/banner/app-open ads, ads_by_day logic, other improvements.
 
 ## Open questions
-- None.
-
----
-
-# Paid vs normal user Remote Config (`paid_user` / `normal_user`)
-
-## Goal
-Pick the ads config block by how the user installed the app (Play install referrer), so campaign users and organic users can get different ad settings from one Remote Config key.
-
-## Requirements
-1. One RC key (`ad_remote_config_<version>`). Root keys stay as today (shared base). Optional top-level objects `paid_user` and `normal_user` hold overrides.
-2. The block of the user's type is merged over the root (block keys win, per top-level key; the other block is dropped). A missing block = root only (today's behaviour).
-3. PAID = install referrer has `gclid`, or `utm_source` is `apps.facebook.com`, `apps.instagram.com` or `marketing`. Everything else (organic, empty, timeout) = NORMAL. Referrer parsed as `key=value&key=value` (the two Alarm Clock quirks are not copied).
-4. Referrer is read once with `InstallReferrerClient`, saved on the device, max wait 2s on splash (in parallel with the RC fetch). Slow or missing = NORMAL.
-5. Works for every key, so each block can carry its own `ads_by_day`, `inter_interval_by_day`, `app_open_count`.
-6. Bundled assets are unchanged (no blocks = base only).
-
-## Out of scope
-- Subscription (`AppPurchase.isPurchased`) stays separate: premium users still see no ads.
-- Debug force script for paid/normal.
-
-## Assumptions (user answered "ha" to either/or)
-- "Paid" = ads-campaign install. Single RC key with blocks.
+None.

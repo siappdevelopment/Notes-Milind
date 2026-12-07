@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -61,6 +62,7 @@ class SetPasswordActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "set_password_view")
         binding = ActivitySetPasswordBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

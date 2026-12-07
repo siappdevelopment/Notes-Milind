@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.uninstall
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -24,6 +25,7 @@ class ConfirmUninstallActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "uninstall_confirm_view")
         binding = ActivityConfirmUninstallBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->

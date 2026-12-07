@@ -44,12 +44,9 @@ class FlowManager @Inject constructor(
 
     /**
      * One-time migration for users who already finished onboarding under the old flow
-     * so they are not forced back through the permission step.
+     * so they are not forced back through completed steps.
      */
     fun migrateLegacyCompletionFlags() {
-        if (isOnboardingCompleted() && !preferenceHelper.contains(Constant.IS_PERMISSION_COMPLETED)) {
-            preferenceHelper.putBoolean(Constant.IS_PERMISSION_COMPLETED, true)
-        }
         if (isLanguageCompleted() && !preferenceHelper.contains(Constant.LANGUAGE_COMPLETED)) {
             preferenceHelper.putBoolean(Constant.LANGUAGE_COMPLETED, true)
         }
@@ -141,10 +138,6 @@ class FlowManager @Inject constructor(
         onboardingManager.onOnboardingCompleted()
     }
 
-    fun markPermissionCompleted() {
-        preferenceHelper.putBoolean(Constant.IS_PERMISSION_COMPLETED, true)
-    }
-
     fun isLanguageCompleted(): Boolean =
         preferenceHelper.getBoolean(Constant.LANGUAGE_COMPLETED, false) ||
             preferenceHelper.getBoolean(Constant.IS_LANGUAGE_SELECTED, false)
@@ -153,14 +146,10 @@ class FlowManager @Inject constructor(
         preferenceHelper.getBoolean(Constant.ONBOARDING_COMPLETED, false) ||
             preferenceHelper.getBoolean(Constant.IS_ONBOARDING_COMPLTED, false)
 
-    fun isPermissionCompleted(): Boolean =
-        preferenceHelper.getBoolean(Constant.IS_PERMISSION_COMPLETED, false)
-
     private fun shouldShow(step: FlowStep): Boolean = when (step) {
         FlowStep.LANGUAGE -> !isLanguageCompleted()
         FlowStep.ONBOARDING ->
             (onboardingDueThisLaunch ?: onboardingManager.shouldShowOnboarding()) && onboardingCount > 0
-        FlowStep.PERMISSION -> !isPermissionCompleted()
         FlowStep.HOME -> true
         FlowStep.UPDATE,
         FlowStep.RATE_US -> true

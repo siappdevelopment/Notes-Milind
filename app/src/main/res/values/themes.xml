@@ -45,13 +45,6 @@
         <item name="backgroundTint">@android:color/transparent</item>
     </style>
 
-    <!-- Full permission screen (opaque so onboarding → permission has no launcher flash). -->
-    <style name="Theme.Notes.PermissionFlow" parent="Theme.Notes">
-        <item name="android:windowBackground">@color/white</item>
-        <item name="android:windowIsTranslucent">false</item>
-        <item name="android:windowAnimationStyle">@style/Animation.Notes.FlowStep</item>
-    </style>
-
     <!-- Instant swap between consecutive flow steps (no close/open feel). -->
     <style name="Animation.Notes.FlowStep" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/flow_fade_in</item>
@@ -109,14 +102,6 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:navigationBarColor">@color/app_primary_color</item>
-    </style>
-    <!-- Translucent host of the overlay-permission guide card shown over Settings -->
-    <style name="Theme.Notes.OverlayGuide" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:backgroundDimEnabled">false</item>
-        <item name="android:windowAnimationStyle">@android:style/Animation.Toast</item>
     </style>
     <style name="TextStyle" />
     <style name="TextStyle.Medium" parent="TextStyle">

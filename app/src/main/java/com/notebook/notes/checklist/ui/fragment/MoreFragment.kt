@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.fragment
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -52,6 +53,7 @@ class MoreFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) AppEvents.log(requireContext(), "more_view")
         super.onViewCreated(view, savedInstanceState)
         selectedStrokePx = TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
@@ -74,22 +76,27 @@ class MoreFragment : Fragment() {
             (activity as? HomeActivity)?.openDrawer()
         }
         binding.cardArchive.setOnClickListener {
+            AppEvents.log(requireContext(), "archive_click")
             (activity as? HomeActivity)?.openArchiveTab()
         }
         binding.cardEditLabels.setOnClickListener {
+            AppEvents.log(requireContext(), "label_click")
             openWithHomeInterAd {
                 requireActivity().launchActivity<EditLabelActivity>()
             }
         }
         binding.cardTrashBin.setOnClickListener {
+            AppEvents.log(requireContext(), "recycle_bin_click")
             openWithHomeInterAd {
                 requireActivity().launchActivity<RecycleBinActivity>()
             }
         }
         binding.cardSyncBackup.setOnClickListener {
+            AppEvents.log(requireContext(), "backup_click")
 
         }
         binding.cardRateUs.setOnClickListener {
+            AppEvents.log(requireContext(), "rate_us_click")
             com.notebook.notes.checklist.ui.dialog.RatingBottomSheet().apply {
                 setOnRatingSubmittedListener { rating ->
                     if (rating >= 4) {
@@ -103,6 +110,7 @@ class MoreFragment : Fragment() {
             }.show(requireActivity().supportFragmentManager, com.notebook.notes.checklist.ui.dialog.RatingBottomSheet.TAG)
         }
         binding.cardShareApp.setOnClickListener {
+            AppEvents.log(requireContext(), "share_app_click")
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
@@ -115,6 +123,7 @@ class MoreFragment : Fragment() {
         }
 
         binding.tvseeMore.setOnClickListener {
+            AppEvents.log(requireContext(), "background_click")
             val selectedKey = currentDefaultBackgroundKey()
             openWithHomeInterAd {
                 backgroundPickerLauncher.launch(

@@ -115,16 +115,12 @@ public class ADSMainClass {
     public static String QUICK_ADS_TYPE = "quick_ads_type";
     public static String QUICK_BANNER_ID = "quick_banner_id";
     public static String QUICK_NATIVE_ID = "quick_native_id";
-    public static String OVERLAY_PERMISSION_NOTIFICATION_SHOW = "overlay_permission_notification_show";
-    public static String OVERLAY_PERMISSION_NOTIFICATION_DAYS_SHOW_COUNT = "overlay_permission_notification_days_show_count";
     public static String LAST_OPEN_DATE = "last_open_date";
     public static String CONSECUTIVE_DAYS_COUNT = "consecutive_days_count";
     public static String NOTIFICATION_INSTALL_DAYS = "notification_install_days";
     public static String NOTIFICATION_CALL_INSTALL_DAYS = "notification_call_install_days";
-    public static String NOTIFICATION_CALL_OVERLAY_INSTALL_DAYS = "notification_call_overlay_install_days";
     public static String NOTIFICATION_COUNTRY = "notification_country";
     public static String NOTIFICATION_CALL_COUNTRY = "notification_call_country";
-    public static String NOTIFICATION_CALL_OVERLAY_COUNTRY = "notification_call_overlay_country";
 
     public static String ALL_ALLOW_PERMISSION_SHOW_FB_NOTIFICATION = "All_allow_permission_show_fb_notification";
     public static String CLOSE_BUTTON_SHOW_ON_FULL_NATIVE_ADS = "close_button_show_on_full_native_ads";
@@ -990,23 +986,7 @@ public class ADSMainClass {
 
 
 
-    public static void setOverlayPermissionNotificationShow(boolean value) {
-        ADSPrefManage().edit().putBoolean(OVERLAY_PERMISSION_NOTIFICATION_SHOW, value).apply();
-    }
-
-    public static boolean getOverlayPermissionNotificationShow() {
-        return ADSPrefManage().getBoolean(OVERLAY_PERMISSION_NOTIFICATION_SHOW, false);
-    }
-
-    public static void setOverlayPermissionNotificationDaysShowCount(int value) {
-        ADSPrefManage().edit().putInt(OVERLAY_PERMISSION_NOTIFICATION_DAYS_SHOW_COUNT, value).apply();
-    }
-
-    public static int getOverlayPermissionNotificationDaysShowCount() {
-        return ADSPrefManage().getInt(OVERLAY_PERMISSION_NOTIFICATION_DAYS_SHOW_COUNT, 0);
-    }
-
-    public static void setNotificationInstallDays(int value) {
+        public static void setNotificationInstallDays(int value) {
         ADSPrefManage().edit().putInt(NOTIFICATION_INSTALL_DAYS, value).apply();
     }
 
@@ -1022,15 +1002,7 @@ public class ADSMainClass {
         return ADSPrefManage().getInt(NOTIFICATION_CALL_INSTALL_DAYS, 0);
     }
 
-    public static void setNotificationCallOverlayInstallDays(int value) {
-        ADSPrefManage().edit().putInt(NOTIFICATION_CALL_OVERLAY_INSTALL_DAYS, value).apply();
-    }
-
-    public static int getNotificationCallOverlayInstallDays() {
-        return ADSPrefManage().getInt(NOTIFICATION_CALL_OVERLAY_INSTALL_DAYS, 0);
-    }
-
-    public static void setNotificationCountries(List<String> countries) {
+      public static void setNotificationCountries(List<String> countries) {
         String json = new Gson().toJson(countries);
         ADSPrefManage().edit().putString(NOTIFICATION_COUNTRY, json).apply();
     }
@@ -1054,19 +1026,7 @@ public class ADSMainClass {
         return new Gson().fromJson(json, type);
     }
 
-    public static void setNotificationCallOverlayCountries(List<String> countries) {
-        String json = new Gson().toJson(countries);
-        ADSPrefManage().edit().putString(NOTIFICATION_CALL_OVERLAY_COUNTRY, json).apply();
-    }
-
-    public static List<String> getNotificationCallOverlayCountries() {
-        String json = ADSPrefManage().getString(NOTIFICATION_CALL_OVERLAY_COUNTRY, "[]");
-        Type type = new TypeToken<ArrayList<String>>() {
-        }.getType();
-        return new Gson().fromJson(json, type);
-    }
-
-    public static void setAllAllowPermissionShowFbNotification(boolean value) {
+      public static void setAllAllowPermissionShowFbNotification(boolean value) {
         ADSPrefManage().edit().putBoolean(ALL_ALLOW_PERMISSION_SHOW_FB_NOTIFICATION, value).apply();
     }
 
@@ -1086,14 +1046,7 @@ public class ADSMainClass {
 
 
 
-    public static boolean isOverlayGranted(Context context) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-            return android.provider.Settings.canDrawOverlays(context);
-        }
-        return true;
-    }
-
-
+ 
 
     private static boolean checkDaysAndCountry(long currentDays, int requiredDays,
                                              String currentCountry, List<String> allowedCountries,

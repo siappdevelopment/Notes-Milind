@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -151,6 +152,7 @@ class SettingActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "settings_view")
         binding = ActivitySettingBinding.inflate(layoutInflater)
         setContentView(binding.root)
         appUpdateManager = AppUpdateManagerFactory.create(this)
@@ -432,12 +434,14 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutLanguage.setOnClickListener {
+            AppEvents.log(this, "applanguage_click")
             openWithSettingInterAd {
                 launchActivity<LanguageActivity> { }
             }
         }
 
         binding.layoutFontSize.setOnClickListener {
+            AppEvents.log(this, "font_size_click")
             val currentFontSize = preferenceHelper.getInt(
                 Constant.PREF_DEFAULT_FONT_SIZE,
                 Constant.DEFAULT_FONT_SIZE
@@ -449,6 +453,7 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutFontStyle.setOnClickListener {
+            AppEvents.log(this, "font_style_click")
             FontStyleBottomSheet.show(
                 supportFragmentManager,
                 currentFontFamily()
@@ -459,6 +464,7 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutNoteBackground.setOnClickListener {
+            AppEvents.log(this, "background_click")
             val selectedKey = preferenceHelper
                 .getString(Constant.PREF_DEFAULT_NOTE_BACKGROUND)
                 ?.takeIf { it.isNotBlank() }
@@ -512,6 +518,7 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutSetPassword.setOnClickListener {
+            AppEvents.log(this, "password_set_click")
             if (passwordManager.hasPassword()) {
                 isResetFlow = true
                 openWithSettingInterAd {
@@ -530,6 +537,7 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutSecurityQuestion.setOnClickListener {
+            AppEvents.log(this, "security_question_click")
             if (passwordManager.hasPassword()) {
                 isSecurityQuestionFlow = true
                 isResetFlow = false
@@ -544,10 +552,12 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutFingerprint.setOnClickListener {
+            AppEvents.log(this, "fingerprint_click")
             onFingerprintRowClicked()
         }
 
         binding.layoutClearPassword.setOnClickListener {
+            AppEvents.log(this, "password_clear_click")
             if (passwordManager.hasPassword()) {
                 openWithSettingInterAd {
                     removePasswordLauncher.launch(
@@ -570,6 +580,7 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutRateUs.setOnClickListener {
+            AppEvents.log(this, "rate_us_click")
             com.notebook.notes.checklist.ui.dialog.RatingBottomSheet().apply {
                 setOnRatingSubmittedListener { rating ->
                     if (rating >= 4) {
@@ -584,6 +595,7 @@ class SettingActivity : BaseActivity() {
         }
 
         binding.layoutFeedback.setOnClickListener {
+            AppEvents.log(this, "feedback_click")
             openWithSettingInterAd {
                 launchActivity<FeedbackActivity>()
             }

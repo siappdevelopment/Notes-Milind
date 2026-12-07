@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
@@ -146,14 +147,13 @@ class HomeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "home_view")
 
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         topBarBinding = binding.layoutTopBar
         drawerBinding = binding.navDrawer
         registerUninstallShortcutIfEnabled()
-        preloadInterAds()
-        AdsManager.loadInterHome(this)
         appUpdateManager = AppUpdateManagerFactory.create(this)
         if (ADSMainClass.shouldShowAppUpdate()) {
             checkForUpdates()
@@ -200,8 +200,15 @@ class HomeActivity : BaseActivity() {
                 getTopBarCallback()?.syncTopBarNotesCount()
             }
         }
-        loadAds()
-
+        // Launched from a widget there is no Splash: wait for the light ads bootstrap, then load ads.
+        com.notebook.notes.checklist.ads.AdsBootstrap.whenReady(this) {
+            preloadInterAds()
+            AdsManager.loadInterHome(this)
+            AdsManager.loadInterOpen(this)
+            AdsManager.loadInterBack(this)
+            loadAds()
+            scheduleAdReload()
+        }
     }
 
     /**

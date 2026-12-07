@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.uninstall
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -27,6 +28,7 @@ class SurveyActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "survey_view")
         binding = ActivitySurveyBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->

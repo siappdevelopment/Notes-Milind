@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Intent
 import com.notebook.notes.checklist.ads.AppConstants
 import android.Manifest
@@ -263,6 +264,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
 
     private val requestMicPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            AppEvents.log(this, if (granted) "microphone_granted" else "microphone_cancelled")
             if (granted) {
                 voiceNoteViewModel.startRecording()
             } else {
@@ -276,6 +278,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
 
     private val requestNotificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            AppEvents.log(this, if (granted) "post_notification_granted" else "post_notifications_cancelled")
             if (granted) {
                 requestExactAlarmPermissionOrOpenReminder()
             }
@@ -331,6 +334,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "create_note_view")
         this.changeNavigationBarToWhite()
         isLockAuthenticated =
             intent.getBooleanExtra(NoteEditViewModel.EXTRA_LOCK_AUTHENTICATED, false)
@@ -356,9 +360,13 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
         observeVoiceState()
         observeAttachmentState()
         observeEmojiState()
-        loadOtherScreenAds()
         hideKeyboardAdSlot()
-        preloadRewardedAdIfNeeded()
+        // Launched from a shortcut there is no Splash: wait for the light ads bootstrap, then load ads.
+        com.notebook.notes.checklist.ads.AdsBootstrap.whenReady(this) {
+            loadOtherScreenAds()
+            preloadRewardedAdIfNeeded()
+            scheduleAdReload()
+        }
     }
 
     /**
@@ -1108,6 +1116,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
         }
 
         header.btnBookmark.setOnClickListener {
+            AppEvents.log(this, "bookmark_click")
             val willFavorite = !viewModel.uiState.value.isFavorite
             viewModel.toggleFavorite()
             Toast.makeText(
@@ -1125,11 +1134,11 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
                     onDismissed = { setOverlayBottomInset(0) }
                 ) { option ->
                     when (option) {
-                        AttachmentOption.AUDIO -> startVoiceRecording()
-                        AttachmentOption.IMAGE -> launchMediaPicker()
-                        AttachmentOption.DOODLE -> openDrawingActivity()
-                        AttachmentOption.FILE -> pickFileLauncher.launch(arrayOf("*/*"))
-                        AttachmentOption.LINK -> showAddLinkDialog()
+                        AttachmentOption.AUDIO -> { AppEvents.log(this, "voice_note_click"); startVoiceRecording() }
+                        AttachmentOption.IMAGE -> { AppEvents.log(this, "attach_media_click"); launchMediaPicker() }
+                        AttachmentOption.DOODLE -> { AppEvents.log(this, "drawing_click"); openDrawingActivity() }
+                        AttachmentOption.FILE -> { AppEvents.log(this, "attach_file_click"); pickFileLauncher.launch(arrayOf("*/*")) }
+                        AttachmentOption.LINK -> { AppEvents.log(this, "attach_link_click"); showAddLinkDialog() }
                     }
                 }
             }
@@ -1148,10 +1157,10 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
                         isLocked = state.isLocked
                     ),
                     listener = NoteMoreOptionsListener(
-                        onAddReminder = { openReminderFlow() },
-                        onArchive = { viewModel.toggleArchive() },
-                        onLock = { toggleNoteLock() },
-                        onBookmarkNote = {
+                        onAddReminder = { AppEvents.log(this, "reminder_click"); openReminderFlow() },
+                        onArchive = { AppEvents.log(this, "archive_click"); viewModel.toggleArchive() },
+                        onLock = { AppEvents.log(this, "lock_click"); toggleNoteLock() },
+                        onBookmarkNote = { AppEvents.log(this, "bookmark_click");
                             val willFavorite = !viewModel.uiState.value.isFavorite
                             viewModel.toggleFavorite()
                             Toast.makeText(
@@ -1160,26 +1169,26 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
                                 Toast.LENGTH_SHORT
                             ).show()
                         },
-                        onReadingMode = {
+                        onReadingMode = { AppEvents.log(this, "reading_mode_click");
                             viewModel.toggleReadingMode()
                         },
-                        onSearch = { showNoteSearch() },
-                        onCopy = { duplicateCurrentNote() },
-                        onExport = {
+                        onSearch = { AppEvents.log(this, "search_click"); showNoteSearch() },
+                        onCopy = { AppEvents.log(this, "duplicate_click"); duplicateCurrentNote() },
+                        onExport = { AppEvents.log(this, "export_click");
                             openBottomSheet {
                                 ExportBottomSheet.show(this) { type ->
                                     when (type) {
-                                        ExportBottomSheet.ExportType.PDF -> exportAsPdf()
-                                        ExportBottomSheet.ExportType.TEXT -> exportAsText()
-                                        ExportBottomSheet.ExportType.JPG -> exportAsJpg()
+                                        ExportBottomSheet.ExportType.PDF -> { AppEvents.log(this, "export_pdf_click"); exportAsPdf() }
+                                        ExportBottomSheet.ExportType.TEXT -> { AppEvents.log(this, "export_text_click"); exportAsText() }
+                                        ExportBottomSheet.ExportType.JPG -> { AppEvents.log(this, "export_jpg_click"); exportAsJpg() }
                                     }
                                 }
                             }
                         },
-                        onNoteDetails = {
+                        onNoteDetails = { AppEvents.log(this, "note_details_click");
                             showNoteDetails()
                         },
-                        onPin = {
+                        onPin = { AppEvents.log(this, "pin_click");
                             val willPin = !viewModel.uiState.value.isPinned
                             viewModel.togglePin()
                             Toast.makeText(
@@ -1188,15 +1197,15 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
                                 Toast.LENGTH_SHORT
                             ).show()
                         },
-                        onAddToHome = { addNoteToHome() },
-                        onShare = { shareCurrentNote() },
-                        onDelete = { confirmDeleteNote() }
+                        onAddToHome = { AppEvents.log(this, "add_to_home_click"); addNoteToHome() },
+                        onShare = { AppEvents.log(this, "share_click"); shareCurrentNote() },
+                        onDelete = { AppEvents.log(this, "delete_click"); confirmDeleteNote() }
                     )
                 )
             }
         }
 
-        header.btnCategorySelector.setOnClickListener { showCategorySelectionDialog() }
+        header.btnCategorySelector.setOnClickListener { AppEvents.log(this, "label_click"); showCategorySelectionDialog() }
     }
 
     /** Opened from a launcher shortcut without Home underneath: go to Home when the note closes. */
@@ -2614,6 +2623,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
     }
 
     private fun addTodoItem() {
+        AppEvents.log(this, "checklist_click")
         prepareChecklistInsert()
         val todoPosition = positionForNewChecklistContent()
         shiftIfNeededForInsert(todoPosition)
@@ -2939,6 +2949,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
     }
 
     private fun startBulletListMode() {
+        AppEvents.log(this, "bullet_list_click")
         hideRichTextToolbar()
         if (bulletListViewModel.uiState.value.isBulletModeEnabled) {
             bulletListViewModel.disableMode()
@@ -3053,6 +3064,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
     }
 
     private fun startNumberListMode() {
+        AppEvents.log(this, "number_list_click")
         hideRichTextToolbar()
         if (numberListViewModel.uiState.value.isNumberModeEnabled) {
             numberListViewModel.disableMode()

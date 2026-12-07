@@ -57,17 +57,6 @@ class PermissionHelper @Inject constructor(
     }
 
     /**
-     * Check Display Over Other Apps (Overlay)
-     */
-    fun isOverlayPermissionGranted(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            Settings.canDrawOverlays(context)
-        } else {
-            true
-        }
-    }
-
-    /**
      * Check Storage Permission (Handles Android 13+ Media Permissions)
      */
     fun checkStoragePermission(activity: Activity): PermissionStatus {
@@ -116,20 +105,6 @@ class PermissionHelper @Inject constructor(
         intent.data = uri
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(intent)
-    }
-
-    /**
-     * Open Overlay Settings specifically for "Display Over Other Apps"
-     */
-    fun openOverlaySettings() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val intent = Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:${context.packageName}")
-            )
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context.startActivity(intent)
-        }
     }
 
     /**

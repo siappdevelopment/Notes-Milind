@@ -7,7 +7,6 @@ package com.notebook.notes.checklist.flow
 enum class FlowStep {
     LANGUAGE,
     ONBOARDING,
-    PERMISSION,
     HOME,
     UPDATE,
     RATE_US,

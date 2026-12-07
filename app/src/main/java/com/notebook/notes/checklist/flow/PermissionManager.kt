@@ -1,30 +1,17 @@
 package com.notebook.notes.checklist.flow
 
-import android.app.Activity
-import android.util.Log
-import com.notebook.notes.checklist.helper.PermissionHelper
-import com.notebook.notes.checklist.ui.activity.HomeActivity
-import com.notebook.notes.checklist.ui.activity.OverLayPermissionActivity
-import com.notebook.notes.checklist.ui.activity.PermissionFlowActivity
-import java.util.ArrayDeque
-import javax.inject.Inject
-import javax.inject.Singleton
 import android.Manifest
 import android.os.Build
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
- * Sequences splash and permission-screen permission requests from Remote Config.
- * Already-granted permissions are skipped. Allow and deny both continue the flow.
+ * Decides which runtime permissions SplashActivity requests (Remote Config driven).
  */
 @Singleton
 class PermissionManager @Inject constructor(
-    private val remoteConfigManager: RemoteConfigManager,
-    private val permissionHelper: PermissionHelper,
-    private val flowManager: FlowManager,
-    private val navigationCoordinator: NavigationCoordinator
+    private val remoteConfigManager: RemoteConfigManager
 ) {
-
-    private val screenQueue: ArrayDeque<PermissionType> = ArrayDeque()
 
     fun splashPermissionsToRequest(
         mode: SplashPermissionMode = remoteConfigManager.getSplashPermissionMode()
@@ -37,85 +24,9 @@ class PermissionManager @Inject constructor(
         return permissions
     }
 
-    /**
-     * Starts the permission-screen sequence (no Welcome).
-     * Order matches [FlowConfig.permissionScreenPermissions]; granted ones are skipped.
-     */
-    fun startPermissionScreenFlow(from: Activity) {
-        screenQueue.clear()
-        remoteConfigManager.getPermissionScreenPermissions()
-            .filter { !isGranted(from, it) }
-            .forEach { screenQueue.addLast(it) }
-        Log.d(TAG, "Permission screen queue: $screenQueue")
-        proceed(from)
-    }
-
-    /**
-     * Call after the user finishes a permission UI step (allow or deny).
-     */
-    fun onPermissionStepFinished(from: Activity) {
-        proceed(from)
-    }
-
-    private fun proceed(from: Activity) {
-        while (screenQueue.isNotEmpty() && isGranted(from, screenQueue.first())) {
-            screenQueue.removeFirst()
-        }
-
-        val next = screenQueue.pollFirst()
-        if (next == null) {
-            flowManager.markPermissionCompleted()
-            flowManager.next(from)
-            return
-        }
-
-        when (next) {
-            PermissionType.OVERLAY -> {
-                navigationCoordinator.openOverlayPermission(from)
-                finishAfterLaunch(from)
-            }
-
-            PermissionType.NOTIFICATION -> {
-                if (from is FlowPermissionHost) {
-                    from.requestNotificationPermission {
-                        onPermissionStepFinished(from)
-                    }
-                } else {
-                    Log.w(TAG, "No FlowPermissionHost for NOTIFICATION; skipping")
-                    proceed(from)
-                }
-            }
-        }
-    }
-
-    fun isGranted(activity: Activity, type: PermissionType): Boolean = when (type) {
-        PermissionType.NOTIFICATION ->
-            permissionHelper.checkNotificationPermission(activity) ==
-                PermissionHelper.PermissionStatus.GRANTED
-
-        PermissionType.OVERLAY -> permissionHelper.isOverlayPermissionGranted()
-    }
-
     private fun addNotification(permissions: MutableList<String>) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permissions.add(Manifest.permission.POST_NOTIFICATIONS)
         }
-    }
-
-    /**
-     * Finish the sender when leaving for a dedicated permission Activity.
-     * Keep the host alive when requesting an in-place notification dialog.
-     */
-    private fun finishAfterLaunch(from: Activity) {
-        when (from) {
-            is HomeActivity -> Unit
-            is PermissionFlowActivity,
-            is OverLayPermissionActivity -> from.finish()
-            else -> from.finish()
-        }
-    }
-
-    companion object {
-        private const val TAG = "PermissionManager"
     }
 }

@@ -7,8 +7,6 @@ import com.notebook.notes.checklist.R
 import com.notebook.notes.checklist.ui.activity.HomeActivity
 import com.notebook.notes.checklist.ui.activity.LanguageActivity
 import com.notebook.notes.checklist.ui.activity.Onboarding1Activity
-import com.notebook.notes.checklist.ui.activity.OverLayPermissionActivity
-import com.notebook.notes.checklist.ui.activity.PermissionFlowActivity
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -26,10 +24,6 @@ class NavigationCoordinator @Inject constructor() {
         from.overridePendingTransition(R.anim.flow_fade_in, R.anim.flow_fade_out)
     }
 
-    fun openOverlayPermission(from: Activity) {
-        from.startActivity(Intent(from, OverLayPermissionActivity::class.java))
-    }
-
     /**
      * Returns false for future steps that do not yet have a screen implementation.
      */
@@ -38,7 +32,6 @@ class NavigationCoordinator @Inject constructor() {
     private fun activityClassFor(step: FlowStep): Class<out Activity>? = when (step) {
         FlowStep.LANGUAGE -> LanguageActivity::class.java
         FlowStep.ONBOARDING -> Onboarding1Activity::class.java
-        FlowStep.PERMISSION -> PermissionFlowActivity::class.java
         FlowStep.HOME -> HomeActivity::class.java
         FlowStep.PREMIUM,
         FlowStep.UPDATE,

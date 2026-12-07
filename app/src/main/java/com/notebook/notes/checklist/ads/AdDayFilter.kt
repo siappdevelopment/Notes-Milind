@@ -14,7 +14,8 @@ import java.util.TimeZone
  */
 object AdDayFilter {
     const val KEY_ADS_BY_DAY = "ads_by_day"
-    const val KEY_INTER_INTERVAL_BY_DAY = "inter_interval_by_day"
+    const val KEY_INTER_OPEN_INTERVAL_BY_DAY = "inter_open_interval_by_day"
+    const val KEY_INTER_BACK_INTERVAL_BY_DAY = "inter_back_interval_by_day"
     const val DEFAULT_DAY_KEY = "default"
     private const val DAY_MS = 24L * 60 * 60 * 1000
 
@@ -32,7 +33,7 @@ object AdDayFilter {
     }
 
     /**
-     * Seconds between two inter ads for [day] from `inter_interval_by_day`: the day's entry, else `default`,
+     * Seconds between two inter ads for [day] from an `inter_*_interval_by_day` map: the day's entry, else `default`,
      * else 0 (no gap). Negative values count as 0. An unknown day (< 1) uses `default`.
      */
     fun intervalSeconds(intervalByDay: Map<String, Int>, day: Int): Int {
@@ -46,7 +47,7 @@ object AdDayFilter {
     fun applyInterInterval(context: Context, intervalByDay: Map<String, Int>) {
         val seconds = intervalSeconds(intervalByDay, currentDay(context))
         com.ads.module.ads.NotesAd.getInstance().adConfig.intervalInterstitialAd = seconds
-        Timber.d("inter_interval_by_day: gap=%ds", seconds)
+        Timber.d("inter gap=%ds", seconds)
     }
 
     /** Today's day number, or -1 when the install time is unavailable (the filter is then skipped). */

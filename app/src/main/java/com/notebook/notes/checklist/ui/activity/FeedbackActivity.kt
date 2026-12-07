@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -60,6 +61,7 @@ class FeedbackActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "feedback_view")
         binding = ActivityFeedbackBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

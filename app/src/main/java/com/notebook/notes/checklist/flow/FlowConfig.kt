@@ -6,7 +6,6 @@ package com.notebook.notes.checklist.flow
 data class FlowConfig(
     val screenFlow: List<FlowStep>,
     val splashPermissionMode: SplashPermissionMode,
-    val permissionScreenPermissions: List<PermissionType>,
     val onboardingCount: Int = DEFAULT_ONBOARDING_COUNT,
     val showPaywallAfterOnboarding: Boolean = false,
     /** Sessions between session-based paywalls; 0 = disabled. */
@@ -25,16 +24,10 @@ data class FlowConfig(
             screenFlow = listOf(
                 FlowStep.LANGUAGE,
                 FlowStep.ONBOARDING,
-                FlowStep.PERMISSION,
                 FlowStep.HOME
             ),
             // Keep in sync with res/xml/remote_config_defaults.xml when XML cannot be read.
             splashPermissionMode = SplashPermissionMode.NOTIFICATION,
-            // Match previous Welcome → Call (phone + notification) → Overlay chain.
-            permissionScreenPermissions = listOf(
-                PermissionType.NOTIFICATION,
-                PermissionType.OVERLAY
-            ),
             onboardingCount = DEFAULT_ONBOARDING_COUNT,
             // Keep in sync with res/xml/remote_config_defaults.xml when XML cannot be read.
             showPaywallAfterOnboarding = true,

@@ -11,6 +11,8 @@ import java.lang.reflect.Type
 import java.util.Locale
 
 private const val KEY_APP_OPEN_COUNT = "app_open_count"
+private const val KEY_INTER_OPEN_ENABLED = "inter_open_enabled"
+private const val KEY_INTER_BACK_ENABLED = "inter_back_enabled"
 
 class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
     override fun create(type: Type, annotations: MutableSet<out Annotation>, moshi: Moshi): JsonAdapter<*>? {
@@ -34,8 +36,11 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                 val adsMap = mutableMapOf<String, AdUnitConfig>()
                 var adsEnabled = true
                 var adsByDay: Map<String, List<String>> = emptyMap()
-                var interIntervalByDay: Map<String, Int> = emptyMap()
                 var appOpenCount: Int? = null
+                var interOpenIntervalByDay: Map<String, Int> = emptyMap()
+                var interBackIntervalByDay: Map<String, Int> = emptyMap()
+                var interOpenEnabled = true
+                var interBackEnabled = true
                 reader.beginObject()
                 while (reader.hasNext()) {
                     val key = reader.nextName()
@@ -51,8 +56,14 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                             reader.skipValue()
                             null
                         }
-                    } else if (key == AdDayFilter.KEY_INTER_INTERVAL_BY_DAY) {
-                        interIntervalByDay = readIntervalByDay(reader)
+                    } else if (key == AdDayFilter.KEY_INTER_OPEN_INTERVAL_BY_DAY) {
+                        interOpenIntervalByDay = readIntervalByDay(reader)
+                    } else if (key == AdDayFilter.KEY_INTER_BACK_INTERVAL_BY_DAY) {
+                        interBackIntervalByDay = readIntervalByDay(reader)
+                    } else if (key == KEY_INTER_OPEN_ENABLED && reader.peek() == JsonReader.Token.BOOLEAN) {
+                        interOpenEnabled = reader.nextBoolean()
+                    } else if (key == KEY_INTER_BACK_ENABLED && reader.peek() == JsonReader.Token.BOOLEAN) {
+                        interBackEnabled = reader.nextBoolean()
                     } else if (reader.peek() == JsonReader.Token.BEGIN_OBJECT) {
                         adsMap[key] = readAdUnitConfig(reader)
                     } else if (key == AdRemoteConfig.KEY_ADS_ENABLED && reader.peek() == JsonReader.Token.BOOLEAN) {
@@ -74,8 +85,11 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                     ads = units,
                     adsEnabled = adsEnabled,
                     adsByDay = adsByDay,
-                    interIntervalByDay = interIntervalByDay,
-                    appOpenCount = appOpenCount
+                    appOpenCount = appOpenCount,
+                    interOpenIntervalByDay = interOpenIntervalByDay,
+                    interBackIntervalByDay = interBackIntervalByDay,
+                    interOpenEnabled = interOpenEnabled,
+                    interBackEnabled = interBackEnabled
                 )
             }
 

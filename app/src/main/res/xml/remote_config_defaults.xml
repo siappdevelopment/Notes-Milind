@@ -5,17 +5,13 @@
   Keys (must match RemoteConfigManager):
     screen_flow                  – JSON array of FlowStep names (order = navigation order)
     splash_permission_mode       – NONE | NOTIFICATION
-    permission_screen_permissions – JSON array of PermissionType names (request order)
     onboarding_count             – 0–3 onboarding pages to show (0 = skip onboarding)
     show_paywall_after_onboarding – true = insert PREMIUM before HOME for non-premium users (once)
     paywall_session_interval     – show session paywall every N cold launches (0 = disabled)
     feedback_url                 – plain feedback API base URL (no encrypt)
 
   FlowStep values:
-    LANGUAGE, ONBOARDING, PERMISSION, HOME, UPDATE, RATE_US, PREMIUM
-
-  PermissionType values:
-    NOTIFICATION, OVERLAY
+    LANGUAGE, ONBOARDING, HOME, UPDATE, RATE_US, PREMIUM
 
   Splash is always first and is NOT listed in screen_flow.
 -->
@@ -23,12 +19,12 @@
     <!--
       Default screen sequence after Splash.
       Change order / omit screens remotely without an app update.
-      Example: ["PERMISSION","LANGUAGE","ONBOARDING","HOME"]
+      Example: ["ONBOARDING","LANGUAGE","HOME"]
       Example: ["HOME"]
     -->
     <entry>
         <key>screen_flow</key>
-        <value>["LANGUAGE","ONBOARDING","PERMISSION","HOME"]</value>
+        <value>["LANGUAGE","ONBOARDING","HOME"]</value>
     </entry>
 
     <!--
@@ -40,17 +36,6 @@
     <entry>
         <key>splash_permission_mode</key>
         <value>NOTIFICATION</value>
-    </entry>
-
-    <!--
-      Permissions requested on the PERMISSION step (Call / Overlay UIs — no Welcome).
-      Order is exact; already-granted entries are skipped.
-      Single screen example: ["OVERLAY"]
-      Example: ["NOTIFICATION","OVERLAY"]
-    -->
-    <entry>
-        <key>permission_screen_permissions</key>
-        <value>["NOTIFICATION","OVERLAY"]</value>
     </entry>
 
     <!--

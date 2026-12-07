@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -43,6 +44,7 @@ class Onboarding2Activity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "intro_2_view")
         binding = ActivityOnboarding2Binding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -176,6 +178,7 @@ class Onboarding2Activity : BaseActivity() {
         appSharedPref.firstOnBoarding = false
         AdsManager.showInterOnboarding(this) {
             flowManager.markOnboardingCompleted()
+            AppEvents.log(this, "intro_complete")
             flowManager.next(this)
         }
     }

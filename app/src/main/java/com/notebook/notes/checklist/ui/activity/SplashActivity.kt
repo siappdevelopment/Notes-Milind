@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -97,11 +98,16 @@ class SplashActivity : BActivity() {
     private var hasStartedAppFlow = false
 
     private val splashPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             val lastPermission = pendingSplashPermissions.getOrNull(splashPermissionIndex - 1)
             when (lastPermission) {
-                Manifest.permission.POST_NOTIFICATIONS ->
+                Manifest.permission.POST_NOTIFICATIONS -> {
                     ADSUtilitis.trackScreen(this, "Notification_Allow")
+                    AppEvents.log(
+                        this,
+                        if (granted) "post_notification_granted" else "post_notifications_cancelled"
+                    )
+                }
             }
             // Continue regardless of allow / deny.
             requestNextSplashPermission()
@@ -140,6 +146,7 @@ class SplashActivity : BActivity() {
         isColdLaunch = savedInstanceState == null
         // BActivity: layout + ads remote config → consent → Paywall-identical restore → ads → initActivity()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) AppEvents.log(this, "splash_view")
 
         logKeyHash()
         applyFullscreenEdgeToEdge()
@@ -211,6 +218,7 @@ class SplashActivity : BActivity() {
         // Session count is incremented in MyApplication on foreground (before Splash reaches here).
         try {
             ADSUtilitis.trackScreen(this, "Session_Increment")
+            com.notebook.notes.checklist.helper.LaunchEventTracker.onColdStart(this)
         } catch (_: Exception) {
             // analytics must never block startup
         }

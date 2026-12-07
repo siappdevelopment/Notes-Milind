@@ -2,12 +2,20 @@
   "paid_user": {
     "ads_enabled": true,
     "app_open_count": 3,
-    "inter_interval_by_day": {
+    "inter_open_interval_by_day": {
       "1": 300,
       "2": 240,
       "3": 180,
       "default": 120
     },
+    "inter_back_interval_by_day": {
+      "1": 300,
+      "2": 240,
+      "3": 180,
+      "default": 120
+    },
+    "inter_open_enabled": true,
+    "inter_back_enabled": true,
     "ads_by_day": {
       "default": [
         "inter_splash",
@@ -42,6 +50,7 @@
         "native_welcome",
         "inter_welcome",
         "inter_home",
+        "inter_back",
         "reward_example",
         "setting_screen",
         "set_password_screen",
@@ -445,18 +454,31 @@
       "type": "native",
       "bannerId": "ca-app-pub-3940256099942544/6300978111",
       "nativeId": "ca-app-pub-3940256099942544/2247696110",
+      "enable_ua_check": false
+    },
+    "inter_back": {
+      "id": "ca-app-pub-3940256099942544/1033173712",
+      "isEnable": true,
       "enable_ua_check": false
     }
   },
   "normal_user": {
     "ads_enabled": true,
     "app_open_count": 2,
-    "inter_interval_by_day": {
+    "inter_open_interval_by_day": {
       "1": 180,
       "2": 150,
       "3": 120,
       "default": 90
     },
+    "inter_back_interval_by_day": {
+      "1": 180,
+      "2": 150,
+      "3": 120,
+      "default": 90
+    },
+    "inter_open_enabled": true,
+    "inter_back_enabled": true,
     "ads_by_day": {
       "default": [
         "inter_splash",
@@ -491,6 +513,7 @@
         "native_welcome",
         "inter_welcome",
         "inter_home",
+        "inter_back",
         "reward_example",
         "setting_screen",
         "set_password_screen",
@@ -894,6 +917,11 @@
       "type": "native",
       "bannerId": "ca-app-pub-3940256099942544/6300978111",
       "nativeId": "ca-app-pub-3940256099942544/2247696110",
+      "enable_ua_check": false
+    },
+    "inter_back": {
+      "id": "ca-app-pub-3940256099942544/1033173712",
+      "isEnable": true,
       "enable_ua_check": false
     }
   }

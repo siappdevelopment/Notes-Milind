@@ -31,6 +31,7 @@ import com.notebook.notes.checklist.ads.open_resume
 import com.notebook.notes.checklist.ads.AdDayFilter
 import com.notebook.notes.checklist.ads.AppOpenDailyLimit
 import com.notebook.notes.checklist.ads.AdRemoteConfig
+import com.notebook.notes.checklist.ads.AdsBootstrap
 import com.notebook.notes.checklist.ads.AppConstants
 import com.notebook.notes.checklist.ads.AppLinksConfigApplier
 import com.notebook.notes.checklist.ads.ReferrerStore
@@ -179,28 +180,9 @@ open class BActivity : AppCompatActivity() {
         if (!remoteConfigHandled.compareAndSet(false, true) || isFinishing || isDestroyed) return
         splashLog("checkRemoteConfigResult (config applied, ads preload starts)")
         val referrer = ReferrerStore(this).value
-        val (userType, reason) = UserTypeConfig.detect(referrer)
-        val rawJson = RemoteConfigUtils.getAdRemoteConfig()
-        val adsJson = UserTypeConfig.resolve(rawJson, userType)
-        val blockFound = try {
-            JSONObject(rawJson).has(if (userType == UserType.PAID) UserTypeConfig.KEY_PAID else UserTypeConfig.KEY_NORMAL)
-        } catch (e: Exception) { false }
-        Log.d("UserType", "referrer='$referrer' -> $userType ($reason), block in JSON=$blockFound")
-        splashLog("user type=$userType")
-        AdRemoteConfig.initialize(this, adsJson)
-        AdDayFilter.applyInterInterval(this, AdRemoteConfig.getInstance().interIntervalByDay)
-        AppLinksConfigApplier.apply(this, adsJson)
-        // Same master switch for the legacy ads, which gate on getAds_Free() rather than AdUnitConfig.
-        ADSMainClass.initAppContext(this)
-        ADSMainClass.setRemoteAdsBlocker(!AdRemoteConfig.getInstance().adsEnabled)
-        try {
-            // Flow keys (e.g. onboarding_repeat_count) may sit inside the ads JSON; this also falls
-            // back to separate Remote Config parameters and then the XML defaults per key.
-            flowRemoteConfigManager().cacheFromAdsJson(JSONObject(adsJson))
-        } catch (e: Exception) {
-            flowRemoteConfigManager().cacheXmlDefaultsOnly()
-        }
-        applyOpenResume()
+        splashLog("user type=${UserTypeConfig.classify(referrer)}")
+        AdsBootstrap.applyConfig(this)
+        AdsBootstrap.markReady()
         preloadAds()
 
         // Normal launches show inter_splash later, after the Splash permission step (SplashActivity).
@@ -231,30 +213,6 @@ open class BActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * App Open (resume) ad from the live `open_resume` config: gives the SDK its ad unit id (GlobalApp leaves it
-     * empty) and switches it on only when the unit is enabled and ads may be requested.
-     */
-    private fun applyOpenResume() {
-        val config = AdRemoteConfig.open_resume
-        val manager = AppOpenManager.getInstance()
-        val enabled = config.isEnable &&
-            config.id.isNotBlank() &&
-            !ADSMainClass.getAds_Free() &&
-            ADSConsentManager.canRequestAds(this) &&
-            NotesAd.getInstance().getShouldDisplayInterOnboarding(config.enableUaCheck)
-        // The SDK still fetches on every activity resume whatever the switch says, so a disabled unit
-        // gets a blank id: no request is made without consent / when the unit is off.
-        manager.setAppResumeAdId(if (enabled) config.id else "")
-        // Daily cap `app_open_count`: only reached on a real background->foreground open (cold start/splash are excluded).
-        val appContext = applicationContext
-        manager.setResumeGate {
-            AppPurchase.getInstance().isPurchased(appContext) ||
-                AppOpenDailyLimit.tryConsume(appContext, AdRemoteConfig.getInstance().appOpenCount)
-        }
-        if (enabled) manager.enableAppResume() else manager.disableAppResume()
-        Log.d("OpenResume", "enabled=$enabled isEnable=${config.isEnable} id=${config.id}")
-    }
 
     /**
      * Resolves [RemoteConfigManager] without requiring @AndroidEntryPoint on this base Activity.

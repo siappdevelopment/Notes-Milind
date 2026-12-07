@@ -12,7 +12,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
-import android.provider.Settings;
 import android.util.Log;
 
 import androidx.core.content.ContextCompat;
@@ -35,7 +34,6 @@ public final class PermissionAnalyticsHelper {
     private static final String KEY_FIRST_EVENT_LOGGED = "first_permission_event_logged";
     private static final String KEY_SECOND_EVENT_LOGGED = "second_permission_event_logged";
     private static final String KEY_FIRST_NOTIFICATION_DENIED = "first_event_notification_denied";
-    private static final String KEY_FIRST_OVERLAY_DENIED = "first_event_overlay_denied";
 
     private static final long BACKGROUND_SIGNAL_DEBOUNCE_MS = 1500L;
 
@@ -192,7 +190,7 @@ public final class PermissionAnalyticsHelper {
             markSecondEventLogged(context);
             logEvent(context, source, true);
         } else {
-//            Log.d(TAG, "Second event skipped → notification/overlay not newly allowed");
+//            Log.d(TAG, "Second event skipped → notification not newly allowed");
         }
     }
 
@@ -205,8 +203,7 @@ public final class PermissionAnalyticsHelper {
         String className = activity.getClass().getSimpleName();
         return className.equals("SplashActivity")
 //                || className.equals("FullMActivity")
-                || className.equals("CommingActivity")
-                || className.equals("OverlayPermissionActivity");
+                || className.equals("CommingActivity");
     }
 
     private static boolean isDuplicateBackgroundSignal() {
@@ -222,17 +219,12 @@ public final class PermissionAnalyticsHelper {
 
     private static boolean isSecondEventEligible(Context context) {
         boolean wasNotificationDenied = wasNotificationDeniedAtFirstEvent(context);
-        boolean wasOverlayDenied = wasOverlayDeniedAtFirstEvent(context);
 
-        if (!wasNotificationDenied && !wasOverlayDenied) {
-//            Log.d(TAG, "Second event skipped → notification and overlay were allow at first event");
+        if (!wasNotificationDenied) {
+//            Log.d(TAG, "Second event skipped → notification was allow at first event");
             return false;
         }
-
-        if (wasNotificationDenied && isNotificationGranted(context)) {
-            return true;
-        }
-        return wasOverlayDenied && isOverlayGranted(context);
+        return isNotificationGranted(context);
     }
 
     private static void logEvent(Context context, String source, boolean secondTime) {
@@ -250,8 +242,7 @@ public final class PermissionAnalyticsHelper {
     }
 
     private static String buildCombinationEventName(Context context) {
-        return "notification_" + notificationLabel(context)
-                + "_overlay_" + overlayLabel(context);
+        return "notification_" + notificationLabel(context);
     }
 
     private static String notificationLabel(Context context) {
@@ -259,20 +250,6 @@ public final class PermissionAnalyticsHelper {
             return "allow";
         }
         return isNotificationGranted(context) ? "allow" : "deny";
-    }
-
-    private static String overlayLabel(Context context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            return "allow";
-        }
-        return isOverlayGranted(context) ? "allow" : "deny";
-    }
-
-    private static boolean isOverlayGranted(Context context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            return true;
-        }
-        return Settings.canDrawOverlays(context);
     }
 
     private static boolean isNotificationGranted(Context context) {
@@ -299,18 +276,12 @@ public final class PermissionAnalyticsHelper {
                 .edit()
                 .putBoolean(KEY_FIRST_EVENT_LOGGED, true)
                 .putBoolean(KEY_FIRST_NOTIFICATION_DENIED, !isNotificationGranted(context))
-                .putBoolean(KEY_FIRST_OVERLAY_DENIED, !isOverlayGranted(context))
                 .commit();
     }
 
     private static boolean wasNotificationDeniedAtFirstEvent(Context context) {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .getBoolean(KEY_FIRST_NOTIFICATION_DENIED, false);
-    }
-
-    private static boolean wasOverlayDeniedAtFirstEvent(Context context) {
-        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .getBoolean(KEY_FIRST_OVERLAY_DENIED, false);
     }
 
     private static boolean isFirstEventLogged(Context context) {

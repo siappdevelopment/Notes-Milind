@@ -216,7 +216,6 @@ public class ADSAppManage extends Application  implements Configuration.Provider
                         className.equals("SplashActivity") ||
                         className.equals("AlarmReminderActivity") ||
                         className.equals("MainReminderActivity") ||
-                        className.equals("OverlayPermissionActivity") ||
                         className.equals("Intro1Activity") ||
                         className.equals("Intro2Activity") ||
                         className.equals("Intro3Activity") ||

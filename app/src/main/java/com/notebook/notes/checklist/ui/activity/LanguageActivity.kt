@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.activity
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -35,6 +36,7 @@ class LanguageActivity : BaseActivity() {
     private lateinit var binding: ActivityLanguageBinding
     private lateinit var adapter: LanguageAdapter
     private val handler = Handler(Looper.getMainLooper())
+    private var doneTimerStarted = false
     private val showDoneRunnable = Runnable { updateDoneVisibility(true) }
 
     @Inject
@@ -53,6 +55,7 @@ class LanguageActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null && !flowManager.isLanguageCompleted()) AppEvents.log(this, "language_onboarding_view")
         binding = ActivityLanguageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -135,7 +138,10 @@ class LanguageActivity : BaseActivity() {
     }
 
     private fun scheduleDoneIconVisible() {
-        handler.removeCallbacks(showDoneRunnable)
+        // Timer starts only on the first selection; later selections must not restart it,
+        // and once Done is visible it stays visible.
+        if (doneTimerStarted) return
+        doneTimerStarted = true
         updateDoneVisibility(false)
         handler.postDelayed(showDoneRunnable, DONE_ICON_DELAY_MS)
     }
@@ -152,6 +158,7 @@ class LanguageActivity : BaseActivity() {
         // Fresh install: keep Done hidden until user selects a language (then delay).
         // Returning users: show Done immediately for the already-saved selection.
         if (flowManager.isLanguageCompleted() && adapter.hasSelection()) {
+            doneTimerStarted = true
             updateDoneVisibility(true)
         } else {
             updateDoneVisibility(false)
@@ -192,6 +199,7 @@ class LanguageActivity : BaseActivity() {
         preferenceHelper.putStringSync(Constant.PREF_SELECTED_LANGUAGE_CODE, selected.code)
         preferenceHelper.putStringSync(Constant.PREF_SELECTED_LANGUAGE_NAME, selected.nativeName)
         flowManager.markLanguageCompleted()
+        AppEvents.languageSelected(this, selected.code)
 
         if (selected.code != currentCode) {
             preferenceHelper.putBoolean(Constant.PENDING_LANGUAGE_NAVIGATION, true)

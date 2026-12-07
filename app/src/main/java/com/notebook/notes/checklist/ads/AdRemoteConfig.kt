@@ -13,10 +13,15 @@ data class AdRemoteConfig(
     val adsEnabled: Boolean = true,
     /** Parsed `ads_by_day` whitelist (day -> allowed ad keys); already applied to [ads]. */
     val adsByDay: Map<String, List<String>> = emptyMap(),
-    /** Parsed `inter_interval_by_day` (day -> seconds between inter ads). */
-    val interIntervalByDay: Map<String, Int> = emptyMap(),
     /** `app_open_count`: max app open (resume) ads per day; null = no limit, 0 = off. */
-    val appOpenCount: Int? = null
+    val appOpenCount: Int? = null,
+    /** Parsed `inter_open_interval_by_day` (seconds between click and screen-open inter ads). */
+    val interOpenIntervalByDay: Map<String, Int> = emptyMap(),
+    /** Parsed `inter_back_interval_by_day` (seconds between back inter ads). */
+    val interBackIntervalByDay: Map<String, Int> = emptyMap(),
+    /** `inter_open_enabled` (click + open inters) / `inter_back_enabled`; a missing key counts as on. */
+    val interOpenEnabled: Boolean = true,
+    val interBackEnabled: Boolean = true
 ) {
     companion object {
         const val KEY_ADS_ENABLED = "ads_enabled"
@@ -213,6 +218,9 @@ data class AdRemoteConfig(
 
     val inter_home: AdUnitConfig
         get() = getAdUnit("inter_home")
+
+    val inter_back: AdUnitConfig
+        get() = getAdUnit("inter_back")
 
     val inter_onboarding: AdUnitConfig
         get() = getAdUnit("inter_onboarding")

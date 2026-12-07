@@ -46,9 +46,6 @@ class RemoteConfigManager @Inject constructor(
 
     fun getSplashPermissionMode(): SplashPermissionMode = cachedConfig.splashPermissionMode
 
-    fun getPermissionScreenPermissions(): List<PermissionType> =
-        cachedConfig.permissionScreenPermissions
-
     fun getOnboardingCount(): Int = cachedConfig.onboardingCount
 
     /** Show onboarding again every N normal launches; 0 = once only. */
@@ -97,7 +94,6 @@ class RemoteConfigManager @Inject constructor(
             cachedConfig = parseConfig(
                 screenFlowRaw = remoteStringOrEmpty(remoteConfig, KEY_SCREEN_FLOW),
                 splashModeRaw = remoteStringOrEmpty(remoteConfig, KEY_SPLASH_PERMISSION_MODE),
-                permissionRaw = remoteStringOrEmpty(remoteConfig, KEY_PERMISSION_SCREEN_PERMISSIONS),
                 onboardingCountRaw = remoteLongOrNull(remoteConfig, RC_ONBOARDING_COUNT),
                 showPaywallAfterOnboardingRaw = showPaywallAfterOnboarding,
                 paywallSessionIntervalRaw = remoteLongOrNull(
@@ -135,7 +131,6 @@ class RemoteConfigManager @Inject constructor(
             cachedConfig = parseConfig(
                 screenFlowRaw = resolveRawString(adsJson, remoteConfig, KEY_SCREEN_FLOW),
                 splashModeRaw = resolveRawString(adsJson, remoteConfig, KEY_SPLASH_PERMISSION_MODE),
-                permissionRaw = resolveRawString(adsJson, remoteConfig, KEY_PERMISSION_SCREEN_PERMISSIONS),
                 onboardingCountRaw = resolveRawLong(adsJson, remoteConfig, RC_ONBOARDING_COUNT),
                 showPaywallAfterOnboardingRaw = resolveRawBoolean(
                     adsJson,
@@ -227,7 +222,6 @@ class RemoteConfigManager @Inject constructor(
             parseConfig(
                 screenFlowRaw = map[KEY_SCREEN_FLOW].orEmpty(),
                 splashModeRaw = map[KEY_SPLASH_PERMISSION_MODE].orEmpty(),
-                permissionRaw = map[KEY_PERMISSION_SCREEN_PERMISSIONS].orEmpty(),
                 onboardingCountRaw = map[RC_ONBOARDING_COUNT]?.toLongOrNull(),
                 showPaywallAfterOnboardingRaw = parseBoolean(
                     map[KEY_SHOW_PAYWALL_AFTER_ONBOARDING],
@@ -383,7 +377,6 @@ class RemoteConfigManager @Inject constructor(
     private fun parseConfig(
         screenFlowRaw: String,
         splashModeRaw: String,
-        permissionRaw: String,
         onboardingCountRaw: Long?,
         showPaywallAfterOnboardingRaw: Boolean,
         paywallSessionIntervalRaw: Long?,
@@ -400,10 +393,6 @@ class RemoteConfigManager @Inject constructor(
             SplashPermissionMode.fromRemoteValue(splashModeRaw)
         }
 
-        val permissionTypes = parseStringList(permissionRaw)
-            .mapNotNull { PermissionType.fromRemoteValue(it) }
-            .ifEmpty { fallback.permissionScreenPermissions }
-
         val onboardingCount = parseOnboardingCount(onboardingCountRaw, fallback.onboardingCount)
         val paywallSessionInterval = parsePaywallSessionInterval(
             paywallSessionIntervalRaw,
@@ -413,7 +402,6 @@ class RemoteConfigManager @Inject constructor(
         return FlowConfig(
             screenFlow = screenFlow,
             splashPermissionMode = splashMode,
-            permissionScreenPermissions = permissionTypes,
             onboardingCount = onboardingCount,
             showPaywallAfterOnboarding = showPaywallAfterOnboardingRaw,
             paywallSessionInterval = paywallSessionInterval,
@@ -485,7 +473,6 @@ class RemoteConfigManager @Inject constructor(
         private const val TAG = "RemoteConfigManager"
         const val KEY_SCREEN_FLOW = "screen_flow"
         const val KEY_SPLASH_PERMISSION_MODE = "splash_permission_mode"
-        const val KEY_PERMISSION_SCREEN_PERMISSIONS = "permission_screen_permissions"
         const val RC_ONBOARDING_COUNT = "onboarding_count"
         const val KEY_SHOW_PAYWALL_AFTER_ONBOARDING = "show_paywall_after_onboarding"
         const val KEY_PAYWALL_SESSION_INTERVAL = "paywall_session_interval"

@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.fragment
 
+import com.notebook.notes.checklist.helper.AppEvents
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -132,6 +133,7 @@ class ReminderFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) AppEvents.log(requireContext(), "reminder_view")
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         observeNotes()

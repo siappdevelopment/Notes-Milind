@@ -16,6 +16,7 @@ inline fun <reified T> Context.launchActivity(
     startActivity(intent)
 }
 
+/** Click inter (switch `inter_open_enabled`, gap `inter_open_interval_by_day`). */
 fun Activity.openWithHomeInterAd(navigate: () -> Unit) {
     AdsManager.showInterHome(this, navigate)
 }
@@ -24,72 +25,48 @@ fun Fragment.openWithHomeInterAd(navigate: () -> Unit) {
     requireActivity().openWithHomeInterAd(navigate)
 }
 
-fun Activity.openWithCreateNotesInterAd(navigate: () -> Unit) {
-    navigate()
+/** Screen-open inter (switch `inter_open_enabled`, gap `inter_open_interval_by_day`). */
+private fun Activity.openWithOpenInterAd(navigate: () -> Unit) {
+    AdsManager.showInterOpen(this, navigate)
 }
 
-fun Activity.finishWithCreateNotesBackInterAd() {
-    finish()
+/** Back inter (switch `inter_back_enabled`, gap `inter_back_interval_by_day`), then finish. */
+private fun Activity.finishWithBackInterAd() {
+    AdsManager.showInterBack(this) { if (!isFinishing) finish() }
 }
 
-fun Activity.openWithSetPasswordInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithCreateNotesInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithSetPasswordBackInterAd() {
-    finish()
-}
+fun Activity.finishWithCreateNotesBackInterAd() = finishWithBackInterAd()
 
-fun Activity.openWithDrawingInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithSetPasswordInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithDrawingBackInterAd() {
-    finish()
-}
+fun Activity.finishWithSetPasswordBackInterAd() = finishWithBackInterAd()
 
-fun Activity.openWithImageViewerInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithDrawingInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithImageViewerBackInterAd() {
-    finish()
-}
+fun Activity.finishWithDrawingBackInterAd() = finishWithBackInterAd()
 
-fun Activity.openWithRecycleBinInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithImageViewerInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithRecycleBinBackInterAd() {
-    finish()
-}
+fun Activity.finishWithImageViewerBackInterAd() = finishWithBackInterAd()
 
-fun Activity.openWithEditLabelInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithRecycleBinInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithEditLabelBackInterAd() {
-    finish()
-}
+fun Activity.finishWithRecycleBinBackInterAd() = finishWithBackInterAd()
 
-fun Activity.openWithNoteBackgroundPickerInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithEditLabelInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithNoteBackgroundPickerBackInterAd() {
-    finish()
-}
+fun Activity.finishWithEditLabelBackInterAd() = finishWithBackInterAd()
 
-fun Activity.openWithSettingInterAd(navigate: () -> Unit) {
-    navigate()
-}
+fun Activity.openWithNoteBackgroundPickerInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
 
-fun Activity.finishWithSettingBackInterAd() {
-    finish()
-}
+fun Activity.finishWithNoteBackgroundPickerBackInterAd() = finishWithBackInterAd()
+
+fun Activity.openWithSettingInterAd(navigate: () -> Unit) = openWithOpenInterAd(navigate)
+
+fun Activity.finishWithSettingBackInterAd() = finishWithBackInterAd()
 
 
-fun Activity.finishWithVideoPlayerBackInterAd() {
-    finish()
-}
+fun Activity.finishWithVideoPlayerBackInterAd() = finishWithBackInterAd()
 

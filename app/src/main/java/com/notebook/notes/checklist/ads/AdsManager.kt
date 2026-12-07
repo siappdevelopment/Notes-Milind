@@ -429,16 +429,71 @@ object AdsManager {
 
     fun loadInterHome(context: Context) {
         val config = AdRemoteConfig.inter_home
-        if (!config.isEnable || AppPurchase.getInstance().isPurchased(context)) {
+        if (!config.isEnable || !InterGate.isEnabled(InterType.CLICK) || AppPurchase.getInstance().isPurchased(context)) {
             interHome = null
             return
         }
         interHome = NotesAd.getInstance().getInterstitialAds(context, config.id, object : AdCallback() {})
     }
 
-    fun showInterHome(context: Context, onAction: () -> Unit) {
-        val interstitial = interHome
-        if (interstitial != null && interstitial.isReady && !AppPurchase.getInstance().isPurchased(context)) {
+    /** Click inter: switch `inter_open_enabled`, own day-wise gap and own timer. */
+    fun showInterHome(context: Context, onAction: () -> Unit) =
+        showTypedInter(context, InterType.CLICK, interHome, onAction)
+
+    private var interOpen: ApInterstitialAd? = null
+    private var interBack: ApInterstitialAd? = null
+
+    fun loadInterOpen(context: Context) {
+        interOpen = loadTypedInter(context, InterType.OPEN, AdRemoteConfig.inter_screen_open, interOpen)
+    }
+
+    fun loadInterBack(context: Context) {
+        interBack = loadTypedInter(context, InterType.BACK, AdRemoteConfig.inter_back, interBack)
+    }
+
+    /** Screen-open inter: own switch (`inter_open_enabled`), gap (`inter_open_interval_by_day`) and timer. */
+    fun showInterOpen(context: Context, onAction: () -> Unit) =
+        showTypedInter(context, InterType.OPEN, interOpen, onAction)
+
+    /** Back inter: own switch (`inter_back_enabled`), gap (`inter_back_interval_by_day`) and timer. */
+    fun showInterBack(context: Context, onAction: () -> Unit) =
+        showTypedInter(context, InterType.BACK, interBack, onAction)
+
+    private fun loadTypedInter(
+        context: Context,
+        type: InterType,
+        config: AdUnitConfig,
+        current: ApInterstitialAd?
+    ): ApInterstitialAd? {
+        if (!config.isEnable || !InterGate.isEnabled(type) || AppPurchase.getInstance().isPurchased(context)) return null
+        if (current?.isReady == true) return current
+        return NotesAd.getInstance().getInterstitialAds(context, config.id, object : AdCallback() {})
+    }
+
+    private fun showTypedInter(
+        context: Context,
+        type: InterType,
+        interstitial: ApInterstitialAd?,
+        onAction: () -> Unit
+    ) {
+        if (interstitial == null || !interstitial.isReady ||
+            AppPurchase.getInstance().isPurchased(context) || !InterGate.canShow(context, type)
+        ) {
+            android.util.Log.d(
+                "InterGate",
+                "$type skipped: loaded=${interstitial != null}, ready=${interstitial?.isReady}, " +
+                    "purchased=${AppPurchase.getInstance().isPurchased(context)}, " +
+                    "switchOn=${InterGate.isEnabled(type)}, gapPassed=${InterGate.canShow(context, type)}"
+            )
+            onAction()
+            return
+        }
+        // The type's own gap was checked above, so lift the SDK's shared gap for this one call only.
+        val adConfig = NotesAd.getInstance().adConfig
+        val gap = adConfig.intervalInterstitialAd
+        adConfig.intervalInterstitialAd = 0
+        try {
+            InterGate.markShown(context, type)
             NotesAd.getInstance()
                 .forceShowInterstitial(context, interstitial, object : AdCallback() {
                     override fun onNextAction() {
@@ -446,8 +501,8 @@ object AdsManager {
                         onAction()
                     }
                 }, true)
-        } else {
-            onAction()
+        } finally {
+            adConfig.intervalInterstitialAd = gap
         }
     }
 
