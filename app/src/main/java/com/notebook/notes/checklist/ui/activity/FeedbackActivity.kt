@@ -33,7 +33,7 @@ import com.notebook.notes.checklist.Advertisement.ADSMainClass
 import com.notebook.notes.checklist.R
 import com.notebook.notes.checklist.databinding.ActivityFeedbackBinding
 import com.notebook.notes.checklist.viewmodel.FeedbackViewModel
-import com.notebook.notes.checklist.viewmodel.utils.finishWithSettingBackInterAd
+import com.notebook.notes.checklist.viewmodel.utils.finishWithFeedbackBackInterAd
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -85,7 +85,7 @@ class FeedbackActivity : BaseActivity() {
     }
 
     private fun setupToolbar() {
-        binding.btnBack.setOnClickListener { finishWithSettingBackInterAd() }
+        binding.btnBack.setOnClickListener { finishWithFeedbackBackInterAd() }
     }
 
     private fun setupBackPress() {
@@ -93,7 +93,7 @@ class FeedbackActivity : BaseActivity() {
             this,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    finishWithSettingBackInterAd()
+                    finishWithFeedbackBackInterAd()
                 }
             }
         )
@@ -276,7 +276,7 @@ class FeedbackActivity : BaseActivity() {
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         dialogView.findViewById<TextView>(R.id.btnBackToNotes).setOnClickListener {
             dialog.dismiss()
-            finishWithSettingBackInterAd()
+            finishWithFeedbackBackInterAd()
         }
         thankYouDialog = dialog
         dialog.show()

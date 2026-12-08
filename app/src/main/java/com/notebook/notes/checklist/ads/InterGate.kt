@@ -12,13 +12,26 @@ object InterGate {
         val config = AdRemoteConfig.getInstance()
         return when (type) {
             InterType.CLICK, InterType.OPEN -> config.interOpenEnabled
-            InterType.BACK -> config.interBackEnabled
+            // Back ad must also load when only a per-screen switch is on.
+            InterType.BACK -> config.interBackEnabled || config.interBackByScreen.containsValue(true)
         }
     }
 
+    /** Back-type switch for one screen: its own `inter_back_<screen>_enabled` (missing = off), else the global one. */
+    private fun isEnabledFor(type: InterType, screenKey: String?): Boolean {
+        if (type != InterType.BACK) return isEnabled(type)
+        val config = AdRemoteConfig.getInstance()
+        return if (screenKey != null) config.interBackByScreen[screenKey] == true else config.interBackEnabled
+    }
+
     /** True when the type is switched on and its own gap since its own last impression has passed. */
-    fun canShow(context: Context, type: InterType, now: Long = System.currentTimeMillis()): Boolean {
-        if (!isEnabled(type)) return false
+    fun canShow(
+        context: Context,
+        type: InterType,
+        now: Long = System.currentTimeMillis(),
+        screenKey: String? = null
+    ): Boolean {
+        if (!isEnabledFor(type, screenKey)) return false
         val config = AdRemoteConfig.getInstance()
         val intervalByDay = when (type) {
             InterType.CLICK, InterType.OPEN -> config.interOpenIntervalByDay

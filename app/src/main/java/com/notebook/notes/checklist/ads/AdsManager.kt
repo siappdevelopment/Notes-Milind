@@ -464,8 +464,8 @@ object AdsManager {
         showTypedInter(context, InterType.OPEN, interOpen, onAction)
 
     /** Back inter: own switch (`inter_back_enabled`), gap (`inter_back_interval_by_day`) and timer. */
-    fun showInterBack(context: Context, onAction: () -> Unit) =
-        showTypedInter(context, InterType.BACK, interBack, onAction)
+    fun showInterBack(context: Context, screenKey: String? = null, onAction: () -> Unit) =
+        showTypedInter(context, InterType.BACK, interBack, onAction, screenKey)
 
     private fun loadTypedInter(
         context: Context,
@@ -482,20 +482,23 @@ object AdsManager {
         context: Context,
         type: InterType,
         interstitial: ApInterstitialAd?,
-        onAction: () -> Unit
+        onAction: () -> Unit,
+        screenKey: String? = null
     ) {
         if (interstitial == null || !interstitial.isReady ||
-            AppPurchase.getInstance().isPurchased(context) || !InterGate.canShow(context, type)
+            AppPurchase.getInstance().isPurchased(context) ||
+            !InterGate.canShow(context, type, screenKey = screenKey)
         ) {
             android.util.Log.d(
                 "InterGate",
                 "$type skipped: loaded=${interstitial != null}, ready=${interstitial?.isReady}, " +
                     "purchased=${AppPurchase.getInstance().isPurchased(context)}, " +
-                    "switchOn=${InterGate.isEnabled(type)}, gapPassed=${InterGate.canShow(context, type)}"
+                    "switchOn=${InterGate.isEnabled(type)}, gapPassed=${InterGate.canShow(context, type, screenKey = screenKey)}"
             )
             onAction()
             return
         }
+        android.util.Log.d("InterGate", "$type showing (screen=$screenKey)")
         // The type's own gap was checked above, so lift the SDK's shared gap for this one call only.
         val adConfig = NotesAd.getInstance().adConfig
         val gap = adConfig.intervalInterstitialAd

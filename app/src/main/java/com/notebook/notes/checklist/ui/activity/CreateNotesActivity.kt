@@ -3411,10 +3411,9 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
                         }
                         if (!isAutoSavingOnExit) {
                             Toast.makeText(this@CreateNotesActivity, R.string.note_saved, Toast.LENGTH_SHORT).show()
-                            finish()
-                        } else {
-                            finishWithCreateNotesBackInterAd()
                         }
+                        // Back press autosaves too, so both exits go through the create-notes back inter.
+                        finishWithCreateNotesBackInterAd()
                     }
                 }
             }

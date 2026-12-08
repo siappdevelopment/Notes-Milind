@@ -21,7 +21,13 @@ data class AdRemoteConfig(
     val interBackIntervalByDay: Map<String, Int> = emptyMap(),
     /** `inter_open_enabled` (click + open inters) / `inter_back_enabled`; a missing key counts as on. */
     val interOpenEnabled: Boolean = true,
-    val interBackEnabled: Boolean = true
+    val interBackEnabled: Boolean = true,
+    /**
+     * Per-screen back inter switches: `inter_back_<screen>_enabled` (e.g. `inter_back_create_notes_enabled`)
+     * keyed by `<screen>`. Screens listed in [BACK_SCREEN_KEYS] follow only their own key (missing = off),
+     * not the global `inter_back_enabled`.
+     */
+    val interBackByScreen: Map<String, Boolean> = emptyMap()
 ) {
     companion object {
         const val KEY_ADS_ENABLED = "ads_enabled"

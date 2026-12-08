@@ -13,6 +13,8 @@ import java.util.Locale
 private const val KEY_APP_OPEN_COUNT = "app_open_count"
 private const val KEY_INTER_OPEN_ENABLED = "inter_open_enabled"
 private const val KEY_INTER_BACK_ENABLED = "inter_back_enabled"
+/** `inter_back_<screen>_enabled`; the global `inter_back_enabled` has no screen part so it never matches. */
+private val SCREEN_BACK_KEY = Regex("^inter_back_(.+)_enabled$")
 
 class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
     override fun create(type: Type, annotations: MutableSet<out Annotation>, moshi: Moshi): JsonAdapter<*>? {
@@ -41,6 +43,7 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                 var interBackIntervalByDay: Map<String, Int> = emptyMap()
                 var interOpenEnabled = true
                 var interBackEnabled = true
+                val interBackByScreen = mutableMapOf<String, Boolean>()
                 reader.beginObject()
                 while (reader.hasNext()) {
                     val key = reader.nextName()
@@ -62,6 +65,8 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                         interBackIntervalByDay = readIntervalByDay(reader)
                     } else if (key == KEY_INTER_OPEN_ENABLED && reader.peek() == JsonReader.Token.BOOLEAN) {
                         interOpenEnabled = reader.nextBoolean()
+                    } else if (SCREEN_BACK_KEY.matches(key) && reader.peek() == JsonReader.Token.BOOLEAN) {
+                        interBackByScreen[SCREEN_BACK_KEY.matchEntire(key)!!.groupValues[1]] = reader.nextBoolean()
                     } else if (key == KEY_INTER_BACK_ENABLED && reader.peek() == JsonReader.Token.BOOLEAN) {
                         interBackEnabled = reader.nextBoolean()
                     } else if (reader.peek() == JsonReader.Token.BEGIN_OBJECT) {
@@ -89,7 +94,8 @@ class AdRemoteConfigJsonAdapterFactory : JsonAdapter.Factory {
                     interOpenIntervalByDay = interOpenIntervalByDay,
                     interBackIntervalByDay = interBackIntervalByDay,
                     interOpenEnabled = interOpenEnabled,
-                    interBackEnabled = interBackEnabled
+                    interBackEnabled = interBackEnabled,
+                    interBackByScreen = interBackByScreen
                 )
             }
 
