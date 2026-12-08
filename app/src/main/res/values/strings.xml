@@ -361,6 +361,10 @@
     <string name="no_reminder_notes_subtitle">Notes with reminders will appear here</string>
     <string name="reminder_empty_title">Never forget an important note</string>
     <string name="reminder_empty_desc">Add a reminder to any note and we will notify you on time, so nothing slips away.</string>
+    <string name="bookmark_empty_title">Keep important notes within reach</string>
+    <string name="bookmark_empty_desc">Bookmark any note and it lands right here, so you never scroll to find it again.</string>
+    <string name="archive_empty_title">Clear the clutter, keep the notes</string>
+    <string name="archive_empty_desc">Archive a note to move it out of your list. It stays safe here and you can restore it anytime.</string>
     <string name="no_bookmarked_notes">No bookmarked notes</string>
     <string name="no_bookmarked_notes_subtitle">Bookmarked notes will appear here</string>
     <string name="more_coming_soon">More options coming soon</string>
@@ -691,4 +695,19 @@ Bookmark your favourites and sort notes into categories.</string>
     <string name="record_audio_sub">Capture thoughts with your voice</string>
     <string name="import_file_sub">Bring your existing notes</string>
     <string name="scan_documents_sub">Capture pages with your camera</string>
+    <string name="create_sheet_title">Let\'s get started</string>
+    <string name="create_text">Text</string>
+    <string name="create_canvas">Canvas</string>
+    <string name="create_audio">Audio</string>
+    <string name="create_file_doc">File &amp; Doc</string>
+    <string name="create_file_doc_sub">PDF, PPT, MP3…</string>
+    <string name="create_take_photo">Take Photo</string>
+    <string name="create_take_photo_sub">Capture a photo instantly</string>
+    <string name="create_scan">Scan</string>
+    <string name="create_scan_sub">Scan papers and documents</string>
+    <string name="create_photos">Photos</string>
+    <string name="create_photos_sub">Choose photos from your device</string>
+    <string name="create_link">Link</string>
+    <string name="create_link_sub">Add content from a webpage</string>
+    <string name="create_folder">Folder</string>
 </resources>

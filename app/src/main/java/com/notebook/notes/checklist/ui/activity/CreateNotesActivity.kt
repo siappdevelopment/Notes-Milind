@@ -3315,6 +3315,18 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
             intent.removeExtra(EXTRA_START_WITH_CAMERA)
             binding.root.post { launchCameraCapture() }
         }
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_CANVAS, false)) {
+            intent.removeExtra(EXTRA_START_WITH_CANVAS)
+            binding.root.post { openDrawingActivity() }
+        }
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_PHOTOS, false)) {
+            intent.removeExtra(EXTRA_START_WITH_PHOTOS)
+            binding.root.post { launchMediaPicker() }
+        }
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_LINK, false)) {
+            intent.removeExtra(EXTRA_START_WITH_LINK)
+            binding.root.post { showAddLinkDialog() }
+        }
     }
 
     private fun observeState() {
@@ -3686,6 +3698,12 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
         const val EXTRA_START_WITH_FILE = "extra_start_with_file"
         /** Set by the empty-home "Scan Documents" card: a new note opens the camera and adds the photo. */
         const val EXTRA_START_WITH_CAMERA = "extra_start_with_camera"
+        /** Set by the Create sheet "Canvas": a new note opens the drawing screen. */
+        const val EXTRA_START_WITH_CANVAS = "extra_start_with_canvas"
+        /** Set by the Create sheet "Photos": a new note opens the photo/media picker. */
+        const val EXTRA_START_WITH_PHOTOS = "extra_start_with_photos"
+        /** Set by the Create sheet "Link": a new note opens the add-link dialog. */
+        const val EXTRA_START_WITH_LINK = "extra_start_with_link"
         private const val STATE_CAMERA_PHOTO_PATH = "state_camera_photo_path"
         private const val TITLE_MAX_LENGTH = 50
         private const val TITLE_DEFAULT_FONT_SIZE = 24

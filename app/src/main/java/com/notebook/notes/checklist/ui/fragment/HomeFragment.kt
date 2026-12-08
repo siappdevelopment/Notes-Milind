@@ -1,5 +1,6 @@
 package com.notebook.notes.checklist.ui.fragment
 
+import com.notebook.notes.checklist.ui.note.CreateOption
 import com.notebook.notes.checklist.helper.AppEvents
 import android.Manifest
 import android.app.Activity
@@ -712,7 +713,7 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
     }
 
     private fun initUI() {
-        val openNewNote = { startWithAudio: Boolean, startWithFile: Boolean, startWithCamera: Boolean ->
+        val openNewNoteWith = { startWithAudio: Boolean, startWithFile: Boolean, startWithCamera: Boolean, extraKey: String? ->
             val selectedCategoryId = categoryViewModel.uiState.value.selectedCategoryId
             requireActivity().launchActivity<CreateNotesActivity> {
                 if (selectedCategoryId != null && selectedCategoryId > 0L) {
@@ -727,14 +728,36 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
                 if (startWithCamera) {
                     putExtra(CreateNotesActivity.EXTRA_START_WITH_CAMERA, true)
                 }
+                if (extraKey != null) {
+                    putExtra(extraKey, true)
+                }
             }
         }
-        binding.fabAdd.setOnClickListener { openWithHomeInterAd { openNewNote(false, false, false) } }
+        val openNewNote = { startWithAudio: Boolean, startWithFile: Boolean, startWithCamera: Boolean ->
+            openNewNoteWith(startWithAudio, startWithFile, startWithCamera, null)
+        }
+        fun showCreateSheet() {
+            com.notebook.notes.checklist.ui.note.CreateOptionsBottomSheet.show(requireActivity() as androidx.appcompat.app.AppCompatActivity) { option ->
+                when (option) {
+                    CreateOption.TEXT -> openWithHomeInterAd { openNewNote(false, false, false) }
+                    CreateOption.CANVAS -> openNewNoteWith(false, false, false, CreateNotesActivity.EXTRA_START_WITH_CANVAS)
+                    CreateOption.AUDIO -> openNewNote(true, false, false)
+                    CreateOption.FILE_DOC -> openNewNote(false, true, false)
+                    // Scan has no separate scanner: same camera capture as the empty-state "Scan Documents".
+                    CreateOption.TAKE_PHOTO, CreateOption.SCAN -> openNewNote(false, false, true)
+                    CreateOption.PHOTOS -> openNewNoteWith(false, false, false, CreateNotesActivity.EXTRA_START_WITH_PHOTOS)
+                    CreateOption.LINK -> openNewNoteWith(false, false, false, CreateNotesActivity.EXTRA_START_WITH_LINK)
+                    // Folders in this app are categories.
+                    CreateOption.FOLDER -> (activity as? HomeActivity)?.showAddCategorySheet({ category ->
+                        categoryViewModel.selectCategory(category.id)
+                    })
+                }
+            }
+        }
+        binding.fabAdd.setOnClickListener { showCreateSheet() }
         // Empty-state "Type Anything": go straight to the editor, no interstitial.
         // Empty-state "Create Note": same flow as the floating button (with home interstitial).
-        binding.firstNoteEmpty.btnCreateNoteEmpty.setOnClickListener {
-            openWithHomeInterAd { openNewNote(false, false, false) }
-        }
+        binding.firstNoteEmpty.btnCreateNoteEmpty.setOnClickListener { showCreateSheet() }
         binding.firstNoteEmpty.cardTypeAnything.setOnClickListener { openNewNote(false, false, false) }
         // Empty-state "Record Audio": new note that opens the audio recorder sheet.
         binding.firstNoteEmpty.cardRecordAudio.setOnClickListener { openNewNote(true, false, false) }

@@ -44,8 +44,8 @@
 
         <com.airbnb.lottie.LottieAnimationView
             android:id="@+id/lottieReminderEmpty"
-            android:layout_width="match_parent"
-            android:layout_height="240dp"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
             app:lottie_autoPlay="true"
             app:lottie_loop="true"
             app:lottie_rawRes="@raw/reminder_empty_anim" />

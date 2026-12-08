@@ -500,7 +500,7 @@ class BookMarkFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
                         noteCardAdapter.submitNotes(state.noteCards)
                     }
                     val isEmpty = state.noteCards.isEmpty()
-                    binding.emptyState.isVisible = isEmpty
+                    binding.emptyState.isVisible = isEmpty && state.searchQuery.isBlank()
                     binding.rvNotes.isVisible = !isEmpty
                     updateNotesCount(state.noteCount)
                 }
@@ -521,7 +521,7 @@ class BookMarkFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
             noteCardAdapter.submitNotes(state.noteCards)
         }
         val isEmpty = state.noteCards.isEmpty()
-        binding.emptyState.isVisible = isEmpty
+        binding.emptyState.isVisible = isEmpty && state.searchQuery.isBlank()
         binding.rvNotes.isVisible = !isEmpty
         updateNotesCount(state.noteCount)
     }
