@@ -359,6 +359,8 @@
     <string name="reminders_coming_soon">Reminders coming soon</string>
     <string name="no_reminder_notes">No upcoming reminders</string>
     <string name="no_reminder_notes_subtitle">Notes with reminders will appear here</string>
+    <string name="reminder_empty_title">Never forget an important note</string>
+    <string name="reminder_empty_desc">Add a reminder to any note and we will notify you on time, so nothing slips away.</string>
     <string name="no_bookmarked_notes">No bookmarked notes</string>
     <string name="no_bookmarked_notes_subtitle">Bookmarked notes will appear here</string>
     <string name="more_coming_soon">More options coming soon</string>
@@ -654,4 +656,39 @@
     <string name="shortcut_new_note">New Notes</string>
     <string name="shortcut_recent_note">Recent Notes</string>
     <string name="shortcut_checklist">Check List</string>
+    <string name="quick_notif_channel">Quick actions</string>
+    <string name="quick_notif_create">Create</string>
+    <string name="quick_notif_recent">Recent</string>
+    <string name="quick_notif_checklist">Checklist</string>
+    <string name="quick_notif_bookmark">Bookmark</string>
+    <string name="welcome_note_title">Welcome to Notes!</string>
+    <string name="welcome_note_intro">Capture your ideas, plans and to-dos in one simple place.</string>
+    <string name="welcome_note_voice">Record your voice:
+Tap the mic to save a voice note right inside your note.</string>
+    <string name="welcome_note_background">Make notes your own:
+Pick a background to give any note a fresh look.</string>
+    <string name="welcome_note_draw">Draw and sketch:
+Use the pen to doodle or jot something down by hand.</string>
+    <string name="welcome_note_style">Style your text:
+Make words bold, italic or underlined.</string>
+    <string name="welcome_note_reminder">Never forget:
+Set a reminder and Notes will alert you on time.</string>
+    <string name="welcome_note_lock">Keep it private:
+Lock sensitive notes with a password.</string>
+    <string name="welcome_note_organise">Stay organised:
+Bookmark your favourites and sort notes into categories.</string>
+    <string name="welcome_note_checklist_intro">Try a checklist:</string>
+    <string name="welcome_note_todo_1">Write your first note</string>
+    <string name="welcome_note_todo_2">Set a reminder for it</string>
+    <string name="record_audio">Record Audio</string>
+    <string name="import_a_file">Import a File</string>
+    <string name="scan_documents">Scan Documents</string>
+    <string name="type_anything">Type Anything</string>
+    <string name="every_idea_starts_here">Every idea\nstarts here</string>
+    <string name="capture_thoughts_your_way">Capture your thoughts, your way.</string>
+    <string name="quick_start">Quick start</string>
+    <string name="type_anything_sub">Write your first note</string>
+    <string name="record_audio_sub">Capture thoughts with your voice</string>
+    <string name="import_file_sub">Bring your existing notes</string>
+    <string name="scan_documents_sub">Capture pages with your camera</string>
 </resources>

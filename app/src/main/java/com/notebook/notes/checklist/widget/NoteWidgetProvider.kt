@@ -101,8 +101,10 @@ class NoteWidgetProvider : AppWidgetProvider() {
         val todoLines = todoRepository.getListByNoteId(noteId)
             ?.let { todoRepository.getItemsOnce(it.id) }
             .orEmpty()
-            .filter { it.text.isNotBlank() }
-            .map { (if (it.isCompleted) "☑ " else "☐ ") + it.text.trim() }
+            // Item text is rich-text JSON; show plain text and drop items that are empty once converted.
+            .map { it to JsonUtils.blockContentPlainText(it.text).trim() }
+            .filter { (_, text) -> text.isNotEmpty() }
+            .map { (item, text) -> (if (item.isCompleted) "☑ " else "☐ ") + text }
         return (todoLines + blockLines(noteId)).joinToString("\n")
     }
 

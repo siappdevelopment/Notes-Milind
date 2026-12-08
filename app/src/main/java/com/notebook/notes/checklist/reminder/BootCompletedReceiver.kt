@@ -25,6 +25,11 @@ class BootCompletedReceiver : BroadcastReceiver() {
             return
         }
 
+        // Credential-encrypted prefs are unavailable before the first unlock.
+        if (action != Intent.ACTION_LOCKED_BOOT_COMPLETED) {
+            com.notebook.notes.checklist.notification.QuickNotification.refresh(context)
+        }
+
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {

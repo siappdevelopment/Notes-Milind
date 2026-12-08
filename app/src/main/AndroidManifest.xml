@@ -129,6 +129,9 @@
                 android:resource="@xml/note_widget_info" />
         </receiver>
         <receiver
+            android:name=".notification.QuickNotificationReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".reminder.BootCompletedReceiver"
             android:exported="true">
             <intent-filter>

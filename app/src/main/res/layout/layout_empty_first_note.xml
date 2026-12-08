@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty-home "Every idea starts here" quick start. Included in fragment_home. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_empty_gradient"
+    android:fillViewport="true"
+    android:overScrollMode="ifContentScrolls"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="30dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="96dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="76dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_laurel" />
+
+            <TextView
+                android:id="@+id/tvFirstNoteTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="14dp"
+                android:letterSpacing="-0.02"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:gravity="center"
+                android:lineSpacingMultiplier="0.95"
+                android:text="@string/every_idea_starts_here"
+                android:textColor="@color/text_black_2"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="76dp"
+                android:contentDescription="@null"
+                android:scaleX="-1"
+                android:src="@drawable/ic_laurel" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:gravity="center"
+            android:text="@string/capture_thoughts_your_way"
+            android:textColor="#85838D"
+            android:textSize="13.5sp" />
+
+        <LinearLayout
+            android:id="@+id/btnCreateNoteEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="62dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_create_note_ring"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="25dp"
+            android:paddingEnd="31dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_quick_plus" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/create_note"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:text="@string/quick_start"
+            android:textColor="@color/text_black_2"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/cardTypeAnything"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/bg_quick_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:minHeight="112dp">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="14dp"
+            android:background="@drawable/bg_quick_icon_primary"
+            android:contentDescription="@null"
+            android:padding="8dp"
+            android:src="@drawable/ic_quick_type" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/type_anything"
+                android:textColor="@color/text_black_2"
+                android:textSize="14.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/type_anything_sub"
+                android:textColor="#85838D"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+            <Space android:layout_width="10dp" android:layout_height="match_parent" />
+
+    <FrameLayout
+        android:id="@+id/cardRecordAudio"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/bg_quick_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:minHeight="112dp">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="14dp"
+            android:background="@drawable/bg_quick_icon_neutral"
+            android:contentDescription="@null"
+            android:padding="8dp"
+            android:src="@drawable/ic_quick_mic" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/record_audio"
+                android:textColor="@color/text_black_2"
+                android:textSize="14.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/record_audio_sub"
+                android:textColor="#85838D"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/cardImportFile"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/bg_quick_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:minHeight="112dp">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="14dp"
+            android:background="@drawable/bg_quick_icon_neutral"
+            android:contentDescription="@null"
+            android:padding="8dp"
+            android:src="@drawable/ic_quick_import" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/import_a_file"
+                android:textColor="@color/text_black_2"
+                android:textSize="14.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/import_file_sub"
+                android:textColor="#85838D"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+            <Space android:layout_width="10dp" android:layout_height="match_parent" />
+
+    <FrameLayout
+        android:id="@+id/cardScanDocuments"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/bg_quick_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:minHeight="112dp">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="14dp"
+            android:background="@drawable/bg_quick_icon_neutral"
+            android:contentDescription="@null"
+            android:padding="8dp"
+            android:src="@drawable/ic_quick_scan" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:text="@string/scan_documents"
+                android:textColor="@color/text_black_2"
+                android:textSize="14.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:lineSpacingMultiplier="1.1"
+                android:text="@string/scan_documents_sub"
+                android:textColor="#85838D"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

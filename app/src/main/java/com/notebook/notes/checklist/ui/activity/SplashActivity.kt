@@ -107,6 +107,7 @@ class SplashActivity : BActivity() {
                         this,
                         if (granted) "post_notification_granted" else "post_notifications_cancelled"
                     )
+                    if (granted) com.notebook.notes.checklist.notification.QuickNotification.refresh(this)
                 }
             }
             // Continue regardless of allow / deny.

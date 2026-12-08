@@ -133,6 +133,7 @@ dependencies {
     implementation("com.google.guava:guava:33.3.1-android")//*
     implementation("com.sun.jersey:jersey-core:1.19.4")
     //lottie
+
     implementation ("com.airbnb.android:lottie:6.5.2")//*
 
     implementation ("com.facebook.android:audience-network-sdk:6.+")//*

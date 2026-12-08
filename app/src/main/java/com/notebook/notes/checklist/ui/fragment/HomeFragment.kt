@@ -537,7 +537,8 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
                         noteCardAdapter.submitNotes(state.noteCards)
                     }
                     val isEmpty = state.noteCards.isEmpty()
-                    binding.emptyState.isVisible = isEmpty
+                    binding.firstNoteEmpty.root.isVisible = isEmpty
+                    binding.fabAdd.isVisible = !isEmpty
                     binding.rvNotes.isVisible = !isEmpty
                     updateNotesCount(state.noteCount)
                 }
@@ -558,7 +559,8 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
             noteCardAdapter.submitNotes(state.noteCards)
         }
         val isEmpty = state.noteCards.isEmpty()
-        binding.emptyState.isVisible = isEmpty
+        binding.firstNoteEmpty.root.isVisible = isEmpty
+        binding.fabAdd.isVisible = !isEmpty
         binding.rvNotes.isVisible = !isEmpty
         updateNotesCount(state.noteCount)
     }
@@ -710,16 +712,36 @@ class HomeFragment : Fragment(), HomeTopBarCallback, NoteSelectionCallback {
     }
 
     private fun initUI() {
-        binding.fabAdd.setOnClickListener {
+        val openNewNote = { startWithAudio: Boolean, startWithFile: Boolean, startWithCamera: Boolean ->
             val selectedCategoryId = categoryViewModel.uiState.value.selectedCategoryId
-            openWithHomeInterAd {
-                requireActivity().launchActivity<CreateNotesActivity> {
-                    if (selectedCategoryId != null && selectedCategoryId > 0L) {
-                        putExtra(NoteEditViewModel.EXTRA_CATEGORY_ID, selectedCategoryId)
-                    }
+            requireActivity().launchActivity<CreateNotesActivity> {
+                if (selectedCategoryId != null && selectedCategoryId > 0L) {
+                    putExtra(NoteEditViewModel.EXTRA_CATEGORY_ID, selectedCategoryId)
+                }
+                if (startWithAudio) {
+                    putExtra(CreateNotesActivity.EXTRA_START_WITH_AUDIO, true)
+                }
+                if (startWithFile) {
+                    putExtra(CreateNotesActivity.EXTRA_START_WITH_FILE, true)
+                }
+                if (startWithCamera) {
+                    putExtra(CreateNotesActivity.EXTRA_START_WITH_CAMERA, true)
                 }
             }
         }
+        binding.fabAdd.setOnClickListener { openWithHomeInterAd { openNewNote(false, false, false) } }
+        // Empty-state "Type Anything": go straight to the editor, no interstitial.
+        // Empty-state "Create Note": same flow as the floating button (with home interstitial).
+        binding.firstNoteEmpty.btnCreateNoteEmpty.setOnClickListener {
+            openWithHomeInterAd { openNewNote(false, false, false) }
+        }
+        binding.firstNoteEmpty.cardTypeAnything.setOnClickListener { openNewNote(false, false, false) }
+        // Empty-state "Record Audio": new note that opens the audio recorder sheet.
+        binding.firstNoteEmpty.cardRecordAudio.setOnClickListener { openNewNote(true, false, false) }
+        // Empty-state "Import a File": new note that opens the file picker.
+        binding.firstNoteEmpty.cardImportFile.setOnClickListener { openNewNote(false, true, false) }
+        // Empty-state "Scan Documents": new note that opens the camera and adds the photo.
+        binding.firstNoteEmpty.cardScanDocuments.setOnClickListener { openNewNote(false, false, true) }
         binding.btnAddCategory.setOnClickListener { view ->
             (activity as? HomeActivity)?.showAddCategorySheet({ category ->
                 categoryViewModel.selectCategory(category.id)

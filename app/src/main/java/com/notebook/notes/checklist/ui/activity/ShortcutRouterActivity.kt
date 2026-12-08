@@ -24,6 +24,15 @@ class ShortcutRouterActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val action = intent?.getStringExtra(AppConstants.FROM_SHORTCUT)
+        if (action == AppConstants.ACTION_OPEN_BOOKMARK) {
+            startActivity(
+                Intent(this, HomeActivity::class.java)
+                    .putExtra(AppConstants.EXTRA_OPEN_BOOKMARK_TAB, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            )
+            finish()
+            return
+        }
         lifecycleScope.launch {
             val note = when (action) {
                 AppConstants.ACTION_RECENT_NOTE -> noteRepository.getMostRecentNote()

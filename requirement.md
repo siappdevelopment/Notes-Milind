@@ -1,24 +1,24 @@
-# Requirement: Separate inter ads for click / open / back
+# Requirement: Reminders empty-state animation
 
 ## Goal
-Split inter ads into 3 types: click, open, back. Each has its own on/off switch, its own day-wise interval and its own last-shown timer.
+When the Reminders tab has no reminders, show a looping Lottie animation plus a short guide text that explains what the Reminder feature does.
 
 ## Requirements
-1. Remote Config booleans: `inter_click_enabled`, `inter_open_enabled`, `inter_back_enabled`.
-2. Remote Config interval maps (format `"1": 300, ..., "default": 120`): `inter_interval_by_day` (click), `inter_open_interval_by_day` (open), `inter_back_interval_by_day` (back).
-3. Each type keeps its own last-shown timer; showing one type does not reset the others.
-4. Back inter: system back button and toolbar back arrow, in all screens.
-5. Switch false => that type never shows; others unaffected.
-6. Keys exist in every paid/normal block (no fallback logic needed, but missing key must not crash: switch default true, interval default 120s).
-7. Add the new keys to `ad_config.json` and `ad_config_debug.json`.
+1. Reminders list empty (and no search text) -> show the animation + guide text instead of the old "No upcoming reminders" / "Notes with reminders will appear here" labels.
+2. Lottie file `res/raw/reminder_empty_anim.json`, loops, 4.5 s, 720x675.
+3. Same visual language as the onboarding animations: the onboarding phone frame, a real app screenshot inside it, and floating white pills with a purple icon + purple bold text.
+4. Beats: note screen fades in -> pill "Set a time" (left) -> purple "Today, 9:00 AM" reminder chip pops onto the note -> pill "Get notified" (right) -> notification card slides down into the phone -> pill "Never forget" (top) -> hold -> fade out -> loop.
+5. Guide text under the animation:
+   - title `reminder_empty_title`: "Never forget an important note"
+   - desc `reminder_empty_desc`: "Add a reminder to any note and we will notify you on time, so nothing slips away."
+6. When a reminder note exists the whole empty state is hidden and the list shows.
 
 ## Edge cases
-- Missing/empty key must not crash.
-- Back pressed and inter not ready: normal back, user is not blocked.
-- No double back / crash after back inter closes.
+- Search with no result: do NOT show the empty state (list simply empty).
+- Must not overlap the bottom nav / ad.
 
 ## Out of scope
-Native/banner/app-open ads, ads_by_day logic, other improvements.
+Other tabs' empty screens, editor animations, translations of the two new strings.
 
 ## Open questions
 None.

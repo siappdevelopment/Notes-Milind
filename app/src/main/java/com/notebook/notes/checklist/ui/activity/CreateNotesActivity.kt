@@ -262,6 +262,36 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
             uri?.let { importAttachment(it) }
         }
 
+    private var cameraPhotoFile: File? = null
+
+    private val takePhotoLauncher =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+            val file = cameraPhotoFile
+            cameraPhotoFile = null
+            if (file == null) return@registerForActivityResult
+            if (success && file.length() > 0L) {
+                val position = prepareSmartContentInsert()
+                viewModel.addImageBlock(file.absolutePath, position)
+                completeSmartContentInsert(position)
+            } else {
+                file.delete()
+            }
+        }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Keep the pending camera target so the photo is still added if the activity is recreated.
+        cameraPhotoFile?.let { outState.putString(STATE_CAMERA_PHOTO_PATH, it.absolutePath) }
+    }
+
+    private fun launchCameraCapture() {
+        val imagesDir = File(filesDir, "images").apply { mkdirs() }
+        val photoFile = File(imagesDir, "camera_${System.currentTimeMillis()}.jpg")
+        cameraPhotoFile = photoFile
+        val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", photoFile)
+        takePhotoLauncher.launch(uri)
+    }
+
     private val requestMicPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             AppEvents.log(this, if (granted) "microphone_granted" else "microphone_cancelled")
@@ -334,6 +364,7 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        savedInstanceState?.getString(STATE_CAMERA_PHOTO_PATH)?.let { cameraPhotoFile = File(it) }
         if (savedInstanceState == null) AppEvents.log(this, "create_note_view")
         this.changeNavigationBarToWhite()
         isLockAuthenticated =
@@ -3272,6 +3303,18 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
             intent.removeExtra(EXTRA_START_WITH_CHECKLIST)
             binding.root.post { addTodoItem() }
         }
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_AUDIO, false)) {
+            intent.removeExtra(EXTRA_START_WITH_AUDIO)
+            binding.root.post { startVoiceRecording() }
+        }
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_FILE, false)) {
+            intent.removeExtra(EXTRA_START_WITH_FILE)
+            binding.root.post { pickFileLauncher.launch(arrayOf("*/*")) }
+        }
+        if (isNewNote && intent.getBooleanExtra(EXTRA_START_WITH_CAMERA, false)) {
+            intent.removeExtra(EXTRA_START_WITH_CAMERA)
+            binding.root.post { launchCameraCapture() }
+        }
     }
 
     private fun observeState() {
@@ -3637,6 +3680,13 @@ class CreateNotesActivity : BaseActivity(), RichTextEditorHost {
     companion object {
         /** Set by the "Check List" launcher shortcut: a new note starts with a checklist item. */
         const val EXTRA_START_WITH_CHECKLIST = "extra_start_with_checklist"
+        /** Set by the empty-home "Record Audio" card: a new note opens the audio recorder sheet. */
+        const val EXTRA_START_WITH_AUDIO = "extra_start_with_audio"
+        /** Set by the empty-home "Import a File" card: a new note opens the file picker. */
+        const val EXTRA_START_WITH_FILE = "extra_start_with_file"
+        /** Set by the empty-home "Scan Documents" card: a new note opens the camera and adds the photo. */
+        const val EXTRA_START_WITH_CAMERA = "extra_start_with_camera"
+        private const val STATE_CAMERA_PHOTO_PATH = "state_camera_photo_path"
         private const val TITLE_MAX_LENGTH = 50
         private const val TITLE_DEFAULT_FONT_SIZE = 24
     }

@@ -1,6 +1,7 @@
 package com.notebook.notes.checklist.ads
 
 import android.app.Activity
+import com.notebook.notes.checklist.notification.QuickNotification
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -31,6 +32,9 @@ object AdsBootstrap {
     private var ready = false
     private var started = false
     private val waiting = mutableListOf<Pair<Activity, () -> Unit>>()
+
+    /** True once the config is loaded and ads are set up (Splash or the light bootstrap). */
+    fun isReady(): Boolean = ready
 
     /** Runs [onReady] now when ads are set up, otherwise after the light bootstrap finished. Main thread only. */
     fun whenReady(activity: Activity, onReady: () -> Unit) {
@@ -142,6 +146,13 @@ object AdsBootstrap {
             flowManager(context).cacheXmlDefaultsOnly()
         }
         applyOpenResume(context)
+        // `quick_notification_enabled` (missing = on) switches the quick-actions notification.
+        val quickEnabled = try {
+            JSONObject(adsJson).optBoolean(QuickNotification.KEY_ENABLED, true)
+        } catch (e: Exception) {
+            true
+        }
+        QuickNotification.setEnabled(context, quickEnabled)
         return adsJson
     }
 

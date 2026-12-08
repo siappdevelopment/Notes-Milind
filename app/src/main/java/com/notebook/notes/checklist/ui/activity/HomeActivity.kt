@@ -112,6 +112,9 @@ class HomeActivity : BaseActivity() {
     lateinit var sortPreference: NoteSortPreference
 
     @Inject
+    lateinit var welcomeNoteCreator: com.notebook.notes.checklist.repository.WelcomeNoteCreator
+
+    @Inject
     lateinit var premiumManager: com.notebook.notes.checklist.iap.PremiumManager
 
     @Inject
@@ -148,6 +151,7 @@ class HomeActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) AppEvents.log(this, "home_view")
+        if (savedInstanceState == null) welcomeNoteCreator.createIfNeeded()
 
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -189,7 +193,11 @@ class HomeActivity : BaseActivity() {
         setupBackPressHandler()
         setupDrawerFocusGuard()
         if (savedInstanceState == null) {
-            showTab(BottomTab.HOME, countInterAd = false)
+            val startTab = if (intent?.getBooleanExtra(
+                    com.notebook.notes.checklist.ads.AppConstants.EXTRA_OPEN_BOOKMARK_TAB, false
+                ) == true
+            ) BottomTab.BOOKMARK else BottomTab.HOME
+            showTab(startTab, countInterAd = false)
         } else {
             selectedTab = BottomTab.entries.firstOrNull {
                 supportFragmentManager.findFragmentByTag(it.tag)?.isVisible == true
@@ -201,6 +209,12 @@ class HomeActivity : BaseActivity() {
             }
         }
         // Launched from a widget there is no Splash: wait for the light ads bootstrap, then load ads.
+        // Before the config is loaded the ad type is unknown: show the banner shimmer as the default,
+        // never the native one. loadAds() swaps to native only when the config says so.
+        if (!com.notebook.notes.checklist.ads.AdsBootstrap.isReady()) {
+            binding.llOtherScreenAds.root.visibility = View.GONE
+            binding.frBanner.visibility = View.VISIBLE
+        }
         com.notebook.notes.checklist.ads.AdsBootstrap.whenReady(this) {
             preloadInterAds()
             AdsManager.loadInterHome(this)
@@ -232,6 +246,9 @@ class HomeActivity : BaseActivity() {
             !ADSMainClass.getAds_Free()
 
     private fun loadHomeNative() {
+        // Undo the default banner shimmer shown before the config was loaded.
+        binding.frBanner.visibility = View.GONE
+        binding.llOtherScreenAds.root.visibility = View.VISIBLE
         // Banner-style small native: use its own shimmer placeholder inside the shared slot (same as Create Note).
         findViewById<ShimmerFrameLayout>(R.id.shimmer_container_banner)?.let { shimmer ->
             shimmer.removeAllViews()
@@ -355,7 +372,7 @@ class HomeActivity : BaseActivity() {
         // Back from Paywall after purchase — remove ads immediately.
         refreshAdsForPremium()
         scheduleAdReload()
-        AdsManager.openAdInspectorOnce(this)
+//        AdsManager.openAdInspectorOnce(this)
         keepNavigationBarHidden()
     }
 
