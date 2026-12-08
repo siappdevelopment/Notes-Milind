@@ -665,25 +665,6 @@
     <string name="quick_notif_recent">Recent</string>
     <string name="quick_notif_checklist">Checklist</string>
     <string name="quick_notif_bookmark">Bookmark</string>
-    <string name="welcome_note_title">Welcome to Notes!</string>
-    <string name="welcome_note_intro">Capture your ideas, plans and to-dos in one simple place.</string>
-    <string name="welcome_note_voice">Record your voice:
-Tap the mic to save a voice note right inside your note.</string>
-    <string name="welcome_note_background">Make notes your own:
-Pick a background to give any note a fresh look.</string>
-    <string name="welcome_note_draw">Draw and sketch:
-Use the pen to doodle or jot something down by hand.</string>
-    <string name="welcome_note_style">Style your text:
-Make words bold, italic or underlined.</string>
-    <string name="welcome_note_reminder">Never forget:
-Set a reminder and Notes will alert you on time.</string>
-    <string name="welcome_note_lock">Keep it private:
-Lock sensitive notes with a password.</string>
-    <string name="welcome_note_organise">Stay organised:
-Bookmark your favourites and sort notes into categories.</string>
-    <string name="welcome_note_checklist_intro">Try a checklist:</string>
-    <string name="welcome_note_todo_1">Write your first note</string>
-    <string name="welcome_note_todo_2">Set a reminder for it</string>
     <string name="record_audio">Record Audio</string>
     <string name="import_a_file">Import a File</string>
     <string name="scan_documents">Scan Documents</string>

@@ -112,9 +112,6 @@ class HomeActivity : BaseActivity() {
     lateinit var sortPreference: NoteSortPreference
 
     @Inject
-    lateinit var welcomeNoteCreator: com.notebook.notes.checklist.repository.WelcomeNoteCreator
-
-    @Inject
     lateinit var premiumManager: com.notebook.notes.checklist.iap.PremiumManager
 
     @Inject
@@ -151,7 +148,6 @@ class HomeActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) AppEvents.log(this, "home_view")
-        if (savedInstanceState == null) welcomeNoteCreator.createIfNeeded()
 
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
